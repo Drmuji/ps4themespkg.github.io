@@ -15,9 +15,9 @@ jobs:
     steps:
       - name: Download PKG from Drive
         run: |
-          pip install -q gdown
+          pip install -q --upgrade gdown
           PKG_NAME="CT5000-SAAT50001_00-MK11BYSNAKEVER00-A0100-V0100.pkg"
-          gdown --fuzzy "https://drive.google.com/file/d/1yolRu2Ueg4V5zCaj2DUk8zlzmhgb_9vU/view?usp=sharing" -O "${PKG_NAME}"
+          gdown "1yolRu2Ueg4V5zCaj2DUk8zlzmhgb_9vU" -O "${PKG_NAME}"
           ls -lh "${PKG_NAME}"
           test $(stat -c%s "${PKG_NAME}") -gt 1000000
 
