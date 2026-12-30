@@ -1,21 +1,46 @@
 name: Mirror PKG to Release
+
 on:
   workflow_dispatch:
     inputs:
       tag:
         description: "Release tag"
         default: "v1.0"
+
 jobs:
   mirror:
     runs-on: ubuntu-latest
     permissions:
       contents: write
     steps:
-      - name: Download PKG
+      - name: Download PKG from Drive
         run: |
-          curl -L --fail --retry 3 --connect-timeout 20 -A "Mozilla/5.0" -o CT5000-SAAT50001_00-MK11BYSNAKEVER00-A0100-V0100.pkg "http://dl7.rehasanholding.de/dl1/CT5000-SAAT50001_00-MK11BYSNAKEVER00-A0100-V0100.pkg"
-          ls -lh CT5000-SAAT50001_00-MK11BYSNAKEVER00-A0100-V0100.pkg
+          FILE_ID="1yolRu2Ueg4V5zCaj2DUk8zlzmhgb_9vU"
+          PKG_NAME="CT5000-SAAT50001_00-MK11BYSNAKEVER00-A0100-V0100.pkg"
+          URL="https://drive.google.com/uc?id=${FILE_ID}&export=download"
+
+          curl -L -c /tmp/cookies.txt -s "${URL}" -o /tmp/resp.html
+          CONFIRM=$(grep -o 'confirm=[0-9A-Za-z_]*' /tmp/resp.html | head -n1 | cut -d= -f2)
+
+          if [ -n "$CONFIRM" ]; then
+            curl -L --fail --retry 3 -b /tmp/cookies.txt "https://drive.google.com/uc?export=download&confirm=${CONFIRM}&id=${FILE_ID}" -o "${PKG_NAME}"
+          elif grep -q 'name="uuid"' /tmp/resp.html; then
+            UUID=$(grep -o 'name="uuid" value="[^"]*"' /tmp/resp.html | head -n1 | cut -d'"' -f4)
+            curl -L --fail --retry 3 -b /tmp/cookies.txt -d "id=${FILE_ID}&export=download&confirm=t&uuid=${UUID}" "https://drive.google.com/uc" -o "${PKG_NAME}"
+          else
+            cp /tmp/resp.html "${PKG_NAME}"
+          fi
+
+          if head -c 64 "${PKG_NAME}" | grep -qiE '<!doctype html|<html'; then
+            echo "Downloaded HTML instead of PKG"
+            exit 1
+          fi
+
+          ls -lh "${PKG_NAME}"
+
       - name: Upload to Release
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-        run: gh release upload "${{ github.event.inputs.tag }}" CT5000-SAAT50001_00-MK11BYSNAKEVER00-A0100-V0100.pkg --repo Drmuji/ps4themespkg.github.io --clobber
+        run: |
+          PKG_NAME="CT5000-SAAT50001_00-MK11BYSNAKEVER00-A0100-V0100.pkg"
+          gh release upload "${{ github.event.inputs.tag }}" "${PKG_NAME}" --repo Drmuji/ps4themespkg.github.io --clobber
