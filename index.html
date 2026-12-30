@@ -5,31 +5,67 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>PS4 Themes PKG — joker muji</title>
   <style>
+    :root {
+      --host-bg: url("background.png");
+    }
     * { box-sizing: border-box; }
     body {
       margin: 0;
-      padding: 24px;
-      background: #0b0d14;
+      min-height: 100vh;
+      padding: 16px;
       color: #f3f5ff;
       font-family: system-ui, -apple-system, sans-serif;
+      background:
+        radial-gradient(circle at 20% 15%, rgba(56, 189, 248, 0.22), transparent 42%),
+        radial-gradient(circle at 80% 85%, rgba(139, 92, 246, 0.24), transparent 45%),
+        linear-gradient(rgba(5, 10, 24, 0.68), rgba(5, 10, 24, 0.84)),
+        var(--host-bg) center / cover fixed no-repeat;
+    }
+    .wrap {
+      max-width: 1120px;
+      margin: 0 auto;
+    }
+    .header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 14px;
+      padding: 10px 14px;
+      border-radius: 12px;
+      background: rgba(8, 16, 36, 0.74);
+      border: 1px solid rgba(56, 189, 248, 0.42);
+      backdrop-filter: blur(8px);
+    }
+    .brand {
+      margin: 0;
+      font-size: 15px;
+      font-weight: 800;
+    }
+    .sub {
+      margin: 2px 0 0;
+      font-size: 11px;
+      color: #bae6fd;
     }
     .grid {
-      max-width: 1100px;
-      margin: 0 auto;
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-      gap: 18px;
+      grid-template-columns: repeat(auto-fill, minmax(168px, 1fr));
+      gap: 10px;
+      align-items: start;
     }
     .card {
-      background: #14192b;
-      border: 1px solid rgba(139, 92, 246, 0.45);
-      border-radius: 14px;
+      background: rgba(9, 17, 38, 0.78);
+      border: 1px solid rgba(56, 189, 248, 0.48);
+      border-radius: 10px;
       overflow: hidden;
+      backdrop-filter: blur(8px);
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.45);
     }
     .thumb {
       position: relative;
-      aspect-ratio: 16 / 9;
-      background: #0d101c;
+      aspect-ratio: 4 / 3;
+      background: #060b18;
       overflow: hidden;
     }
     .thumb img {
@@ -40,127 +76,126 @@
     }
     .wm {
       position: absolute;
-      left: 10px;
-      bottom: 10px;
-      padding: 4px 10px;
+      left: 6px;
+      bottom: 6px;
+      padding: 2px 7px;
       border-radius: 999px;
-      font-size: 12px;
+      font-size: 9px;
       font-weight: 700;
       color: #fff;
-      background: rgba(10, 13, 25, 0.72);
-      border: 1px solid rgba(56, 189, 248, 0.65);
+      background: rgba(6, 12, 26, 0.82);
+      border: 1px solid rgba(56, 189, 248, 0.7);
       pointer-events: none;
     }
     .body {
-      padding: 14px;
+      padding: 8px 9px;
     }
     .title {
-      margin: 0 0 6px;
-      font-size: 15px;
+      margin: 0 0 3px;
+      font-size: 11px;
       font-weight: 700;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
     }
     .file {
-      margin: 0 0 12px;
-      font-size: 12px;
+      margin: 0 0 7px;
+      font-size: 9px;
       color: #93c5fd;
       direction: ltr;
       text-align: left;
-      word-break: break-all;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .actions {
+      display: flex;
+      gap: 5px;
     }
     .btn {
-      display: inline-block;
-      padding: 9px 14px;
-      border-radius: 9px;
+      flex: 1;
+      text-align: center;
+      padding: 5px 6px;
+      border: 0;
+      border-radius: 7px;
       text-decoration: none;
-      font-size: 13px;
+      font-size: 10px;
       font-weight: 600;
       color: #fff;
-      background: #4f46e5;
+      background: linear-gradient(135deg, #2563eb, #0284c7);
+      cursor: pointer;
     }
-    .btn.disabled {
-      background: #27304a;
-      color: #94a3b8;
-      pointer-events: none;
+    .btn.secondary {
+      flex: 0 0 auto;
+      background: rgba(15, 23, 42, 0.92);
+      border: 1px solid rgba(148, 163, 184, 0.45);
+    }
+    .toast {
+      position: fixed;
+      left: 14px;
+      bottom: 14px;
+      padding: 7px 12px;
+      border-radius: 8px;
+      background: #0284c7;
+      color: #fff;
+      font-size: 11px;
+      display: none;
     }
   </style>
 </head>
 <body>
-  <div class="grid">
-    <!-- تم اصلی که PKG آن روی Release v1.0 آپلود شده -->
-    <article class="card">
-      <div class="thumb">
-        <img src="mk11.jpg" alt="MK11 Theme" />
-        <span class="wm">joker muji</span>
+  <div class="wrap">
+    <header class="header">
+      <div>
+        <h1 class="brand">joker muji — PS4 Themes Store</h1>
+        <p class="sub">دانلود با گوشی یا PC و نصب از طریق فلش یا GoldHEN</p>
       </div>
-      <div class="body">
-        <h3 class="title">MK11 By Snake Theme (v1.0)</h3>
-        <p class="file">CT5000-SAAT50001_00-MK11BYSNAKEVER00-A0100-V0100.pkg</p>
-        <a class="btn" href="https://github.com/Drmuji/ps4themespkg.github.io/releases/download/v1.0/CT5000-SAAT50001_00-MK11BYSNAKEVER00-A0100-V0100.pkg" download="CT5000-SAAT50001_00-MK11BYSNAKEVER00-A0100-V0100.pkg">
-          دانلود PKG
-        </a>
-      </div>
-    </article>
+    </header>
 
-    <!-- عکس‌های دیگر ریپو (فعلاً بدون PKG تا هر وقت آپلود کردی لینکشان را بگذاری) -->
-    <article class="card">
-      <div class="thumb">
-        <img src="fcbarcelona-theme.jpg" alt="FC Barcelona Theme" />
-        <span class="wm">joker muji</span>
-      </div>
-      <div class="body">
-        <h3 class="title">FC Barcelona Theme</h3>
-        <p class="file">PKG هنوز روی Release ثبت نشده</p>
-        <span class="btn disabled">به‌زودی</span>
-      </div>
-    </article>
-
-    <article class="card">
-      <div class="thumb">
-        <img src="gold-theme.jpg" alt="Gold Theme" />
-        <span class="wm">joker muji</span>
-      </div>
-      <div class="body">
-        <h3 class="title">Gold Theme</h3>
-        <p class="file">PKG هنوز روی Release ثبت نشده</p>
-        <span class="btn disabled">به‌زودی</span>
-      </div>
-    </article>
-
-    <article class="card">
-      <div class="thumb">
-        <img src="green-theme.jpg" alt="Green Theme" />
-        <span class="wm">joker muji</span>
-      </div>
-      <div class="body">
-        <h3 class="title">Green Theme</h3>
-        <p class="file">PKG هنوز روی Release ثبت نشده</p>
-        <span class="btn disabled">به‌زودی</span>
-      </div>
-    </article>
-
-    <article class="card">
-      <div class="thumb">
-        <img src="lego-theme.jpg" alt="Lego Theme" />
-        <span class="wm">joker muji</span>
-      </div>
-      <div class="body">
-        <h3 class="title">Lego Theme</h3>
-        <p class="file">PKG هنوز روی Release ثبت نشده</p>
-        <span class="btn disabled">به‌زودی</span>
-      </div>
-    </article>
-
-    <article class="card">
-      <div class="thumb">
-        <img src="liquid-theme.jpg" alt="Liquid Theme" />
-        <span class="wm">joker muji</span>
-      </div>
-      <div class="body">
-        <h3 class="title">Liquid Theme</h3>
-        <p class="file">PKG هنوز روی Release ثبت نشده</p>
-        <span class="btn disabled">به‌زودی</span>
-      </div>
-    </article>
+    <div class="grid">
+      <article class="card">
+        <div class="thumb">
+          <img src="mk11.jpg" alt="MK11 Theme" />
+          <span class="wm">joker muji</span>
+        </div>
+        <div class="body">
+          <h3 class="title">MK11 By Snake Theme (v1.0)</h3>
+          <p class="file">CT5000-SAAT50001_00-MK11BYSNAKEVER00-A0100-V0100.pkg</p>
+          <div class="actions">
+            <a class="btn" href="https://github.com/Drmuji/ps4themespkg.github.io/releases/download/v1.0/CT5000-SAAT50001_00-MK11BYSNAKEVER00-A0100-V0100.pkg" download="CT5000-SAAT50001_00-MK11BYSNAKEVER00-A0100-V0100.pkg">
+              دانلود
+            </a>
+            <button class="btn secondary" type="button" onclick="copyPkg('https://github.com/Drmuji/ps4themespkg.github.io/releases/download/v1.0/CT5000-SAAT50001_00-MK11BYSNAKEVER00-A0100-V0100.pkg')">
+              کپی
+            </button>
+          </div>
+        </div>
+      </article>
+    </div>
   </div>
+
+  <div id="toast" class="toast">لینک PKG کپی شد</div>
+
+  <script>
+    function copyPkg(url) {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(url).catch(fallbackCopy);
+      } else {
+        fallbackCopy();
+      }
+      function fallbackCopy() {
+        const ta = document.createElement("textarea");
+        ta.value = url;
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand("copy");
+        document.body.removeChild(ta);
+      }
+      const toast = document.getElementById("toast");
+      toast.style.display = "block";
+      clearTimeout(window.__t);
+      window.__t = setTimeout(() => { toast.style.display = "none"; }, 2200);
+    }
+  </script>
 </body>
 </html>
