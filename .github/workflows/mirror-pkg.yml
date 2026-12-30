@@ -1,0 +1,21 @@
+name: Mirror PKG to Release
+on:
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: "Release tag"
+        default: "v1.0"
+jobs:
+  mirror:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - name: Download PKG
+        run: |
+          curl -L --fail --retry 3 --connect-timeout 20 -A "Mozilla/5.0" -o CT5000-SAAT50001_00-MK11BYSNAKEVER00-A0100-V0100.pkg "http://dl7.rehasanholding.de/dl1/CT5000-SAAT50001_00-MK11BYSNAKEVER00-A0100-V0100.pkg"
+          ls -lh CT5000-SAAT50001_00-MK11BYSNAKEVER00-A0100-V0100.pkg
+      - name: Upload to Release
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: gh release upload "${{ github.event.inputs.tag }}" CT5000-SAAT50001_00-MK11BYSNAKEVER00-A0100-V0100.pkg --repo Drmuji/ps4themespkg.github.io --clobber
