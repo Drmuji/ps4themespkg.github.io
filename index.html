@@ -12,7 +12,7 @@
     body {
       margin: 0;
       min-height: 100vh;
-      padding: 16px;
+      padding: 18px;
       color: #f3f5ff;
       font-family: system-ui, -apple-system, sans-serif;
       background:
@@ -22,7 +22,7 @@
         var(--host-bg) center / cover fixed no-repeat;
     }
     .wrap {
-      max-width: 1120px;
+      max-width: 1180px;
       margin: 0 auto;
     }
     .header {
@@ -31,40 +31,40 @@
       justify-content: space-between;
       gap: 10px;
       flex-wrap: wrap;
-      margin-bottom: 14px;
-      padding: 10px 14px;
+      margin-bottom: 16px;
+      padding: 12px 16px;
       border-radius: 12px;
-      background: rgba(8, 16, 36, 0.74);
-      border: 1px solid rgba(56, 189, 248, 0.42);
+      background: rgba(8, 16, 36, 0.76);
+      border: 1px solid rgba(56, 189, 248, 0.44);
       backdrop-filter: blur(8px);
     }
     .brand {
       margin: 0;
-      font-size: 15px;
+      font-size: 16px;
       font-weight: 800;
     }
     .sub {
-      margin: 2px 0 0;
-      font-size: 11px;
+      margin: 3px 0 0;
+      font-size: 12px;
       color: #bae6fd;
     }
     .grid {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(168px, 1fr));
-      gap: 10px;
+      grid-template-columns: repeat(auto-fill, minmax(215px, 1fr));
+      gap: 14px;
       align-items: start;
     }
     .card {
-      background: rgba(9, 17, 38, 0.78);
-      border: 1px solid rgba(56, 189, 248, 0.48);
-      border-radius: 10px;
+      background: rgba(9, 17, 38, 0.8);
+      border: 1px solid rgba(56, 189, 248, 0.5);
+      border-radius: 12px;
       overflow: hidden;
       backdrop-filter: blur(8px);
-      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.45);
+      box-shadow: 0 8px 22px rgba(0, 0, 0, 0.45);
     }
     .thumb {
       position: relative;
-      aspect-ratio: 4 / 3;
+      aspect-ratio: 16 / 10;
       background: #060b18;
       overflow: hidden;
     }
@@ -76,31 +76,31 @@
     }
     .wm {
       position: absolute;
-      left: 6px;
-      bottom: 6px;
-      padding: 2px 7px;
+      left: 8px;
+      bottom: 8px;
+      padding: 3px 9px;
       border-radius: 999px;
-      font-size: 9px;
+      font-size: 10px;
       font-weight: 700;
       color: #fff;
-      background: rgba(6, 12, 26, 0.82);
-      border: 1px solid rgba(56, 189, 248, 0.7);
+      background: rgba(6, 12, 26, 0.84);
+      border: 1px solid rgba(56, 189, 248, 0.72);
       pointer-events: none;
     }
     .body {
-      padding: 8px 9px;
+      padding: 10px 11px;
     }
     .title {
-      margin: 0 0 3px;
-      font-size: 11px;
+      margin: 0 0 4px;
+      font-size: 13px;
       font-weight: 700;
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
     }
     .file {
-      margin: 0 0 7px;
-      font-size: 9px;
+      margin: 0 0 9px;
+      font-size: 10px;
       color: #93c5fd;
       direction: ltr;
       text-align: left;
@@ -110,16 +110,16 @@
     }
     .actions {
       display: flex;
-      gap: 5px;
+      gap: 6px;
     }
     .btn {
       flex: 1;
       text-align: center;
-      padding: 5px 6px;
+      padding: 7px 8px;
       border: 0;
-      border-radius: 7px;
+      border-radius: 8px;
       text-decoration: none;
-      font-size: 10px;
+      font-size: 11px;
       font-weight: 600;
       color: #fff;
       background: linear-gradient(135deg, #2563eb, #0284c7);
@@ -127,18 +127,19 @@
     }
     .btn.secondary {
       flex: 0 0 auto;
-      background: rgba(15, 23, 42, 0.92);
-      border: 1px solid rgba(148, 163, 184, 0.45);
+      padding: 7px 10px;
+      background: rgba(15, 23, 42, 0.94);
+      border: 1px solid rgba(148, 163, 184, 0.48);
     }
     .toast {
       position: fixed;
-      left: 14px;
-      bottom: 14px;
-      padding: 7px 12px;
+      left: 16px;
+      bottom: 16px;
+      padding: 8px 13px;
       border-radius: 8px;
       background: #0284c7;
       color: #fff;
-      font-size: 11px;
+      font-size: 12px;
       display: none;
     }
   </style>
