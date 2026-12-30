@@ -15,17 +15,11 @@ jobs:
     steps:
       - name: Download PKG from Drive
         run: |
+          pip install -q gdown
           PKG_NAME="CT5000-SAAT50001_00-MK11BYSNAKEVER00-A0100-V0100.pkg"
-          URL="https://drive.usercontent.google.com/download?id=1yolRu2Ueg4V5zCaj2DUk8zlzmhgb_9vU&export=download&confirm=t&uuid=f67f51e1-8da4-4791-9403-9b86c1453e16"
-
-          curl -L --fail --retry 3 -c /tmp/cookies.txt "${URL}" -o "${PKG_NAME}"
-
-          if head -c 64 "${PKG_NAME}" | grep -qiE '<!doctype html|<html'; then
-            echo "Downloaded HTML instead of PKG"
-            exit 1
-          fi
-
+          gdown --fuzzy "https://drive.google.com/file/d/1yolRu2Ueg4V5zCaj2DUk8zlzmhgb_9vU/view?usp=sharing" -O "${PKG_NAME}"
           ls -lh "${PKG_NAME}"
+          test $(stat -c%s "${PKG_NAME}") -gt 1000000
 
       - name: Upload to Release
         env:
