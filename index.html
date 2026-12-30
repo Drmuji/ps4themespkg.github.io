@@ -1,50 +1,166 @@
-cat <<'EOF' > /mnt/c/Users/Hs/Desktop/ps4themespkg.github.io-main/index.html
 <!DOCTYPE html>
-<html lang="en">
+<html lang="fa" dir="rtl">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Mortal Kombat 11 - PS4 Theme</title>
+  <title>PS4 Themes PKG — joker muji</title>
   <style>
+    * { box-sizing: border-box; }
     body {
       margin: 0;
-      min-height: 100vh;
-      display: grid;
-      place-items: center;
-      background: #0b0b10 url("mk11.jpg") center / cover no-repeat;
+      padding: 24px;
+      background: #0b0d14;
+      color: #f3f5ff;
       font-family: system-ui, -apple-system, sans-serif;
-      color: #fff;
+    }
+    .grid {
+      max-width: 1100px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 18px;
     }
     .card {
-      background: rgba(15, 16, 26, 0.82);
-      backdrop-filter: blur(12px);
-      border: 1px solid rgba(168, 85, 247, 0.45);
-      border-radius: 18px;
-      padding: 28px;
-      max-width: 420px;
-      width: calc(100% - 32px);
-      text-align: center;
-      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.6);
+      background: #14192b;
+      border: 1px solid rgba(139, 92, 246, 0.45);
+      border-radius: 14px;
+      overflow: hidden;
     }
-    h1 { margin: 0 0 10px; font-size: 1.5rem; }
-    p { margin: 0 0 20px; color: #d1d5db; font-size: 0.95rem; }
-    a.btn {
-      display: inline-block;
-      padding: 12px 22px;
-      border-radius: 12px;
-      text-decoration: none;
+    .thumb {
+      position: relative;
+      aspect-ratio: 16 / 9;
+      background: #0d101c;
+      overflow: hidden;
+    }
+    .thumb img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    .wm {
+      position: absolute;
+      left: 10px;
+      bottom: 10px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 12px;
       font-weight: 700;
       color: #fff;
-      background: linear-gradient(135deg, #7c3aed, #2563eb);
+      background: rgba(10, 13, 25, 0.72);
+      border: 1px solid rgba(56, 189, 248, 0.65);
+      pointer-events: none;
+    }
+    .body {
+      padding: 14px;
+    }
+    .title {
+      margin: 0 0 6px;
+      font-size: 15px;
+      font-weight: 700;
+    }
+    .file {
+      margin: 0 0 12px;
+      font-size: 12px;
+      color: #93c5fd;
+      direction: ltr;
+      text-align: left;
+      word-break: break-all;
+    }
+    .btn {
+      display: inline-block;
+      padding: 9px 14px;
+      border-radius: 9px;
+      text-decoration: none;
+      font-size: 13px;
+      font-weight: 600;
+      color: #fff;
+      background: #4f46e5;
+    }
+    .btn.disabled {
+      background: #27304a;
+      color: #94a3b8;
+      pointer-events: none;
     }
   </style>
 </head>
 <body>
-  <div class="card">
-    <h1>Mortal Kombat 11</h1>
-    <p>PS4 Custom Theme by JokerMuji</p>
-    <a class="btn" href="https://github.com/drmuji/PS4-Themes/releases/latest/download/mk11.pkg">Download PKG</a>
+  <div class="grid">
+    <!-- تم اصلی که PKG آن روی Release v1.0 آپلود شده -->
+    <article class="card">
+      <div class="thumb">
+        <img src="mk11.jpg" alt="MK11 Theme" />
+        <span class="wm">joker muji</span>
+      </div>
+      <div class="body">
+        <h3 class="title">MK11 By Snake Theme (v1.0)</h3>
+        <p class="file">CT5000-SAAT50001_00-MK11BYSNAKEVER00-A0100-V0100.pkg</p>
+        <a class="btn" href="https://github.com/Drmuji/ps4themespkg.github.io/releases/download/v1.0/CT5000-SAAT50001_00-MK11BYSNAKEVER00-A0100-V0100.pkg" download="CT5000-SAAT50001_00-MK11BYSNAKEVER00-A0100-V0100.pkg">
+          دانلود PKG
+        </a>
+      </div>
+    </article>
+
+    <!-- عکس‌های دیگر ریپو (فعلاً بدون PKG تا هر وقت آپلود کردی لینکشان را بگذاری) -->
+    <article class="card">
+      <div class="thumb">
+        <img src="fcbarcelona-theme.jpg" alt="FC Barcelona Theme" />
+        <span class="wm">joker muji</span>
+      </div>
+      <div class="body">
+        <h3 class="title">FC Barcelona Theme</h3>
+        <p class="file">PKG هنوز روی Release ثبت نشده</p>
+        <span class="btn disabled">به‌زودی</span>
+      </div>
+    </article>
+
+    <article class="card">
+      <div class="thumb">
+        <img src="gold-theme.jpg" alt="Gold Theme" />
+        <span class="wm">joker muji</span>
+      </div>
+      <div class="body">
+        <h3 class="title">Gold Theme</h3>
+        <p class="file">PKG هنوز روی Release ثبت نشده</p>
+        <span class="btn disabled">به‌زودی</span>
+      </div>
+    </article>
+
+    <article class="card">
+      <div class="thumb">
+        <img src="green-theme.jpg" alt="Green Theme" />
+        <span class="wm">joker muji</span>
+      </div>
+      <div class="body">
+        <h3 class="title">Green Theme</h3>
+        <p class="file">PKG هنوز روی Release ثبت نشده</p>
+        <span class="btn disabled">به‌زودی</span>
+      </div>
+    </article>
+
+    <article class="card">
+      <div class="thumb">
+        <img src="lego-theme.jpg" alt="Lego Theme" />
+        <span class="wm">joker muji</span>
+      </div>
+      <div class="body">
+        <h3 class="title">Lego Theme</h3>
+        <p class="file">PKG هنوز روی Release ثبت نشده</p>
+        <span class="btn disabled">به‌زودی</span>
+      </div>
+    </article>
+
+    <article class="card">
+      <div class="thumb">
+        <img src="liquid-theme.jpg" alt="Liquid Theme" />
+        <span class="wm">joker muji</span>
+      </div>
+      <div class="body">
+        <h3 class="title">Liquid Theme</h3>
+        <p class="file">PKG هنوز روی Release ثبت نشده</p>
+        <span class="btn disabled">به‌زودی</span>
+      </div>
+    </article>
   </div>
 </body>
 </html>
-EOF
