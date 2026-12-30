@@ -15,21 +15,10 @@ jobs:
     steps:
       - name: Download PKG from Drive
         run: |
-          FILE_ID="1yolRu2Ueg4V5zCaj2DUk8zlzmhgb_9vU"
           PKG_NAME="CT5000-SAAT50001_00-MK11BYSNAKEVER00-A0100-V0100.pkg"
-          URL="https://drive.google.com/uc?id=${FILE_ID}&export=download"
+          URL="https://drive.usercontent.google.com/download?id=1yolRu2Ueg4V5zCaj2DUk8zlzmhgb_9vU&export=download&confirm=t&uuid=f67f51e1-8da4-4791-9403-9b86c1453e16"
 
-          curl -L -c /tmp/cookies.txt -s "${URL}" -o /tmp/resp.html
-          CONFIRM=$(grep -o 'confirm=[0-9A-Za-z_]*' /tmp/resp.html | head -n1 | cut -d= -f2)
-
-          if [ -n "$CONFIRM" ]; then
-            curl -L --fail --retry 3 -b /tmp/cookies.txt "https://drive.google.com/uc?export=download&confirm=${CONFIRM}&id=${FILE_ID}" -o "${PKG_NAME}"
-          elif grep -q 'name="uuid"' /tmp/resp.html; then
-            UUID=$(grep -o 'name="uuid" value="[^"]*"' /tmp/resp.html | head -n1 | cut -d'"' -f4)
-            curl -L --fail --retry 3 -b /tmp/cookies.txt -d "id=${FILE_ID}&export=download&confirm=t&uuid=${UUID}" "https://drive.google.com/uc" -o "${PKG_NAME}"
-          else
-            cp /tmp/resp.html "${PKG_NAME}"
-          fi
+          curl -L --fail --retry 3 -c /tmp/cookies.txt "${URL}" -o "${PKG_NAME}"
 
           if head -c 64 "${PKG_NAME}" | grep -qiE '<!doctype html|<html'; then
             echo "Downloaded HTML instead of PKG"
