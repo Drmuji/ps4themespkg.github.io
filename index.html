@@ -29,7 +29,7 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 12px;
+      gap: 14px;
       flex-wrap: wrap;
       margin-bottom: 20px;
       padding: 14px 18px;
@@ -47,6 +47,29 @@
       margin: 4px 0 0;
       font-size: 12px;
       color: #bae6fd;
+    }
+    .notice-badge {
+      padding: 10px 16px;
+      border-radius: 12px;
+      font-size: 14px;
+      font-weight: 800;
+      line-height: 1.5;
+      background: rgba(6, 12, 26, 0.85);
+      border: 1px solid rgba(250, 204, 21, 0.45);
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.35);
+    }
+    .c-main {
+      background: linear-gradient(90deg, #38bdf8, #818cf8);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    .c-mid {
+      color: #facc15;
+    }
+    .c-unlock {
+      background: linear-gradient(90deg, #34d399, #f472b6);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
     }
     .grid {
       display: grid;
@@ -108,6 +131,11 @@
       overflow: hidden;
       text-overflow: ellipsis;
     }
+    .actions-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
     .actions {
       display: flex;
       gap: 8px;
@@ -124,6 +152,9 @@
       color: #fff;
       background: linear-gradient(135deg, #2563eb, #0284c7);
       cursor: pointer;
+    }
+    .btn.activator {
+      background: linear-gradient(135deg, #0f766e, #0284c7);
     }
     .btn.secondary {
       flex: 0 0 auto;
@@ -147,6 +178,10 @@
       .grid {
         grid-template-columns: 1fr;
       }
+      .notice-badge {
+        width: 100%;
+        text-align: center;
+      }
     }
   </style>
 </head>
@@ -157,24 +192,31 @@
         <h1 class="brand">joker muji — PS4 Themes Store</h1>
         <p class="sub">دانلود با گوشی یا PC و نصب از طریق فلش یا GoldHEN</p>
       </div>
+      <div class="notice-badge">
+        <span class="c-main">اول فایل اصلی نصب شود</span>
+        <span class="c-mid"> سپس </span>
+        <span class="c-unlock">فعالساز را نصب کنید</span>
+      </div>
     </header>
 
     <div class="grid">
       <article class="card">
         <div class="thumb">
-          <img src="mk11.jpg" alt="MK11 Theme" />
+          <img src="mortal%20kombat.jpg" alt="Mortal Kombat 1 Theme" />
           <span class="wm">joker muji</span>
         </div>
         <div class="body">
-          <h3 class="title">MK11 By Snake Theme (v1.0)</h3>
-          <p class="file">CT5000-SAAT50001_00-MK11BYSNAKEVER00-A0100-V0100.pkg</p>
-          <div class="actions">
-            <a class="btn" href="https://github.com/Drmuji/ps4themespkg.github.io/releases/download/v1.0/CT5000-SAAT50001_00-MK11BYSNAKEVER00-A0100-V0100.pkg" download="CT5000-SAAT50001_00-MK11BYSNAKEVER00-A0100-V0100.pkg">
-              دانلود PKG
-            </a>
-            <button class="btn secondary" type="button" onclick="copyPkg('https://github.com/Drmuji/ps4themespkg.github.io/releases/download/v1.0/CT5000-SAAT50001_00-MK11BYSNAKEVER00-A0100-V0100.pkg')">
-              کپی لینک
-            </button>
+          <h3 class="title">Mortal Kombat 1 Theme</h3>
+          <p class="file">Mortal Kombat 1 Theme.pkg</p>
+          <div class="actions-stack">
+            <div class="actions">
+              <a class="btn" href="https://github.com/Drmuji/ps4themespkg.github.io/releases/download/mortal-kombat/Mortal%20Kombat%201%20Theme.pkg" download="Mortal Kombat 1 Theme.pkg">
+                دانلود pkg نصبی
+              </a>
+              <button class="btn secondary" type="button" onclick="copyPkg('https://github.com/Drmuji/ps4themespkg.github.io/releases/download/mortal-kombat/Mortal%20Kombat%201%20Theme.pkg')">
+                کپی
+              </button>
+            </div>
           </div>
         </div>
       </article>
@@ -187,13 +229,15 @@
         <div class="body">
           <h3 class="title">Broly Theme</h3>
           <p class="file">CT0001-CUST20032_00-THEMEBROLYTULUKY-A0100-V0100.pkg</p>
-          <div class="actions">
-            <a class="btn" href="https://github.com/Drmuji/ps4themespkg.github.io/releases/download/v1.1/CT0001-CUST20032_00-THEMEBROLYTULUKY-A0100-V0100.pkg" download="CT0001-CUST20032_00-THEMEBROLYTULUKY-A0100-V0100.pkg">
-              دانلود PKG
-            </a>
-            <button class="btn secondary" type="button" onclick="copyPkg('https://github.com/Drmuji/ps4themespkg.github.io/releases/download/v1.1/CT0001-CUST20032_00-THEMEBROLYTULUKY-A0100-V0100.pkg')">
-              کپی لینک
-            </button>
+          <div class="actions-stack">
+            <div class="actions">
+              <a class="btn" href="https://github.com/Drmuji/ps4themespkg.github.io/releases/download/v1.1/CT0001-CUST20032_00-THEMEBROLYTULUKY-A0100-V0100.pkg" download="CT0001-CUST20032_00-THEMEBROLYTULUKY-A0100-V0100.pkg">
+                دانلود pkg نصبی
+              </a>
+              <button class="btn secondary" type="button" onclick="copyPkg('https://github.com/Drmuji/ps4themespkg.github.io/releases/download/v1.1/CT0001-CUST20032_00-THEMEBROLYTULUKY-A0100-V0100.pkg')">
+                کپی
+              </button>
+            </div>
           </div>
         </div>
       </article>
