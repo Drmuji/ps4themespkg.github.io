@@ -3,206 +3,257 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Joker muji - ps4 themes store</title>
+  <title>PS4 Themes PKG — joker muji</title>
   <style>
     :root {
-      --bg: #0b0f17;
-      --card: #131a26;
-      --text: #eef3fb;
-      --muted: #9fb0c7;
-      --accent: #38bdf8;
-      --accent-2: #2563eb;
-      --border: rgba(255, 255, 255, 0.09);
+      --host-bg: url("background.png");
     }
-
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
-
+    * { box-sizing: border-box; }
     body {
+      margin: 0;
       min-height: 100vh;
-      font-family: Tahoma, system-ui, sans-serif;
+      padding: 22px;
+      color: #f3f5ff;
+      font-family: system-ui, -apple-system, sans-serif;
       background:
-        radial-gradient(circle at top right, rgba(56, 189, 248, 0.14), transparent 45%),
-        radial-gradient(circle at bottom left, rgba(37, 99, 235, 0.16), transparent 50%),
-        var(--bg);
-      color: var(--text);
-      padding: 28px 16px 48px;
+        radial-gradient(circle at 20% 15%, rgba(56, 189, 248, 0.22), transparent 42%),
+        radial-gradient(circle at 80% 85%, rgba(139, 92, 246, 0.24), transparent 45%),
+        linear-gradient(rgba(5, 10, 24, 0.65), rgba(5, 10, 24, 0.82)),
+        var(--host-bg) center / cover fixed no-repeat;
     }
-
-    .container {
-      max-width: 780px;
+    .wrap {
+      max-width: 1200px;
       margin: 0 auto;
     }
-
     .header {
-      text-align: center;
-      margin-bottom: 28px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      flex-wrap: wrap;
+      margin-bottom: 20px;
+      padding: 14px 18px;
+      border-radius: 14px;
+      background: rgba(8, 16, 36, 0.78);
+      border: 1px solid rgba(56, 189, 248, 0.48);
+      backdrop-filter: blur(10px);
     }
-
-    .header h1 {
-      font-size: clamp(1.5rem, 3vw, 2.2rem);
-      letter-spacing: 0.4px;
-      margin-bottom: 8px;
+    .brand {
+      margin: 0;
+      font-size: 18px;
+      font-weight: 800;
     }
-
-    .header p {
-      color: var(--muted);
-      font-size: 0.95rem;
+    .sub {
+      margin: 4px 0 0;
+      font-size: 12px;
+      color: #bae6fd;
     }
-
+    .notice-badge {
+      padding: 10px 16px;
+      border-radius: 12px;
+      font-size: 14px;
+      font-weight: 800;
+      line-height: 1.5;
+      background: rgba(6, 12, 26, 0.85);
+      border: 1px solid rgba(250, 204, 21, 0.45);
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.35);
+    }
+    .c-main {
+      background: linear-gradient(90deg, #38bdf8, #818cf8);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    .c-mid {
+      color: #facc15;
+    }
+    .c-unlock {
+      background: linear-gradient(90deg, #34d399, #f472b6);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
     .grid {
       display: grid;
-      grid-template-columns: 1fr;
+      grid-template-columns: repeat(2, 1fr);
       gap: 20px;
+      align-items: start;
     }
-
     .card {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 18px;
+      background: rgba(9, 17, 38, 0.82);
+      border: 1px solid rgba(56, 189, 248, 0.55);
+      border-radius: 16px;
       overflow: hidden;
-      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.35);
+      backdrop-filter: blur(10px);
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.5);
     }
-
-    .preview-wrap {
-      width: 100%;
+    .thumb {
+      position: relative;
       aspect-ratio: 16 / 9;
-      background: #070a10;
+      background: #060b18;
       overflow: hidden;
     }
-
-    .preview-wrap img {
+    .thumb img {
       width: 100%;
       height: 100%;
       object-fit: cover;
       display: block;
     }
-
-    .card-body {
-      padding: 20px;
-      display: flex;
-      flex-direction: column;
-      gap: 14px;
-    }
-
-    .title-row {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-    }
-
-    .theme-title {
-      font-size: 1.2rem;
-      font-weight: 700;
-    }
-
-    .badge {
-      background: rgba(56, 189, 248, 0.14);
-      color: #7dd3fc;
-      border: 1px solid rgba(56, 189, 248, 0.3);
-      padding: 5px 11px;
+    .wm {
+      position: absolute;
+      left: 12px;
+      bottom: 12px;
+      padding: 4px 12px;
       border-radius: 999px;
-      font-size: 0.82rem;
+      font-size: 12px;
+      font-weight: 700;
+      color: #fff;
+      background: rgba(6, 12, 26, 0.85);
+      border: 1px solid rgba(56, 189, 248, 0.75);
+      pointer-events: none;
     }
-
-    .meta {
-      color: var(--muted);
-      font-size: 0.9rem;
-      line-height: 1.7;
+    .body {
+      padding: 14px 16px;
     }
-
+    .title {
+      margin: 0 0 6px;
+      font-size: 16px;
+      font-weight: 800;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .file {
+      margin: 0 0 12px;
+      font-size: 11px;
+      color: #93c5fd;
+      direction: ltr;
+      text-align: left;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
     .actions {
       display: flex;
-      flex-wrap: wrap;
-      gap: 12px;
-      margin-top: 4px;
+      gap: 8px;
     }
-
     .btn {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
+      flex: 1;
+      text-align: center;
+      padding: 10px 12px;
+      border: 0;
+      border-radius: 10px;
       text-decoration: none;
-      padding: 12px 18px;
-      border-radius: 12px;
+      font-size: 13px;
       font-weight: 700;
-      font-size: 0.95rem;
-      background: linear-gradient(135deg, var(--accent-2), var(--accent));
       color: #fff;
-      transition: transform 0.15s ease, opacity 0.15s ease;
+      background: linear-gradient(135deg, #2563eb, #0284c7);
+      cursor: pointer;
     }
-
-    .btn:hover {
-      transform: translateY(-1px);
-      opacity: 0.95;
+    .btn.secondary {
+      flex: 0 0 auto;
+      padding: 10px 16px;
+      background: rgba(15, 23, 42, 0.94);
+      border: 1px solid rgba(148, 163, 184, 0.5);
     }
-
-    .note {
-      font-size: 0.83rem;
-      color: var(--muted);
+    .toast {
+      position: fixed;
+      left: 18px;
+      bottom: 18px;
+      padding: 10px 16px;
+      border-radius: 10px;
+      background: #0284c7;
+      color: #fff;
+      font-size: 13px;
+      font-weight: 600;
+      display: none;
+    }
+    @media (max-width: 720px) {
+      .grid {
+        grid-template-columns: 1fr;
+      }
+      .notice-badge {
+        width: 100%;
+        text-align: center;
+      }
     }
   </style>
 </head>
 <body>
-  <main class="container">
+  <div class="wrap">
     <header class="header">
-      <h1>Joker muji - ps4 themes store</h1>
-      <p>دانلود مستقیم با گوشی یا کامپیوتر — بدون نیاز به فعالساز</p>
+      <div>
+        <h1 class="brand">joker muji — PS4 Themes Store</h1>
+        <p class="sub">دانلود با گوشی یا PC و نصب از طریق فلش یا GoldHEN</p>
+      </div>
+      <div class="notice-badge">
+        <span class="c-main">اول فایل اصلی نصب شود</span>
+        <span class="c-mid"> سپس </span>
+        <span class="c-unlock">فعالساز را نصب کنید</span>
+      </div>
     </header>
 
-    <section class="grid" id="themes-grid"></section>
-  </main>
+    <div class="grid">
+      <article class="card">
+        <div class="thumb">
+          <img src="mortal%20kombat.jpg" alt="Mortal Kombat 1 Theme" />
+          <span class="wm">joker muji</span>
+        </div>
+        <div class="body">
+          <h3 class="title">Mortal Kombat 1 Theme</h3>
+          <p class="file">Mortal Kombat 1 Theme.pkg</p>
+          <div class="actions">
+            <a class="btn" href="https://github.com/Drmuji/ps4themespkg.github.io/releases/download/mortal-kombat/Mortal%20Kombat%201%20Theme.pkg" download="Mortal Kombat 1 Theme.pkg">
+              دانلود pkg نصبی
+            </a>
+            <button class="btn secondary" type="button" onclick="copyPkg('https://github.com/Drmuji/ps4themespkg.github.io/releases/download/mortal-kombat/Mortal%20Kombat%201%20Theme.pkg')">
+              کپی
+            </button>
+          </div>
+        </div>
+      </article>
+
+      <article class="card">
+        <div class="thumb">
+          <img src="dynamic.jpg" alt="Dynamic Gogeta Blue" />
+          <span class="wm">joker muji</span>
+        </div>
+        <div class="body">
+          <h3 class="title">Dynamic Gogeta Blue</h3>
+          <p class="file">Dynamic Gogeta Blue.pkg</p>
+          <div class="actions">
+            <a class="btn" href="https://github.com/Drmuji/ps4themespkg.github.io/releases/download/gogeta/Dynamic%20Gogeta%20Blue.pkg" download="Dynamic Gogeta Blue.pkg">
+              دانلود pkg نصبی
+            </a>
+            <button class="btn secondary" type="button" onclick="copyPkg('https://github.com/Drmuji/ps4themespkg.github.io/releases/download/gogeta/Dynamic%20Gogeta%20Blue.pkg')">
+              کپی
+            </button>
+          </div>
+        </div>
+      </article>
+    </div>
+  </div>
+
+  <div id="toast" class="toast">لینک PKG کپی شد</div>
 
   <script>
-    const REPO_RELEASE_BASE =
-      "https://github.com/Drmuji/ps4themespkg.github.io/releases/download/gogeta";
-
-    const THEMES = [
-      {
-        id: "gogeta-blue",
-        title: "Dynamic Gogeta Blue",
-        pkgFile: "Dynamic Gogeta Blue.pkg",
-        previewFile: "dynamic.jpg",
-        mode: "تک‌فایل • بدون فعالساز"
+    function copyPkg(url) {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(url).catch(fallbackCopy);
+      } else {
+        fallbackCopy();
       }
-    ];
-
-    const grid = document.getElementById("themes-grid");
-
-    THEMES.forEach((theme) => {
-      const pkgUrl = `${REPO_RELEASE_BASE}/${encodeURIComponent(theme.pkgFile)}`;
-      const previewUrl = `${REPO_RELEASE_BASE}/${encodeURIComponent(theme.previewFile)}`;
-
-      const card = document.createElement("article");
-      card.className = "card";
-      card.innerHTML = `
-        <div class="preview-wrap">
-          <img src="${previewUrl}" alt="${theme.previewFile}" loading="lazy" />
-        </div>
-        <div class="card-body">
-          <div class="title-row">
-            <h2 class="theme-title">${theme.title}</h2>
-            <span class="badge">${theme.mode}</span>
-          </div>
-          <div class="meta">
-            <div>فایل PKG: <code>${theme.pkgFile}</code></div>
-            <div>تصویر پیش‌نمایش: <code>${theme.previewFile}</code></div>
-          </div>
-          <div class="actions">
-            <a class="btn" href="${pkgUrl}" download>دانلود مستقیم PKG</a>
-          </div>
-          <p class="note">
-            توجه: فایل‌های <code>${theme.pkgFile}</code> و <code>${theme.previewFile}</code> را دقیقاً با همین نام‌ها در Release با تگ <code>gogeta</code> آپلود کنید.
-          </p>
-        </div>
-      `;
-      grid.appendChild(card);
-    });
+      function fallbackCopy() {
+        const ta = document.createElement("textarea");
+        ta.value = url;
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand("copy");
+        document.body.removeChild(ta);
+      }
+      const toast = document.getElementById("toast");
+      toast.style.display = "block";
+      clearTimeout(window.__t);
+      window.__t = setTimeout(() => { toast.style.display = "none"; }, 2200);
+    }
   </script>
 </body>
 </html>
