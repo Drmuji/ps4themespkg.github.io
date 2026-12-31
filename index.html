@@ -125,13 +125,31 @@
     .body {
       padding: 14px 16px;
     }
+    .title-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 6px;
+    }
     .title {
-      margin: 0 0 6px;
+      margin: 0;
       font-size: 16px;
       font-weight: 800;
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
+    }
+    .badge-activator {
+      flex: 0 0 auto;
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 800;
+      color: #fef08a;
+      background: rgba(234, 179, 8, 0.16);
+      border: 1px solid rgba(250, 204, 21, 0.65);
+      white-space: nowrap;
     }
     .file {
       margin: 0 0 12px;
@@ -147,6 +165,9 @@
       display: flex;
       gap: 8px;
     }
+    .actions + .actions {
+      margin-top: 8px;
+    }
     .btn {
       flex: 1;
       text-align: center;
@@ -159,6 +180,9 @@
       color: #fff;
       background: linear-gradient(135deg, #2563eb, #0284c7);
       cursor: pointer;
+    }
+    .btn.activator {
+      background: linear-gradient(135deg, #7c3aed, #db2777);
     }
     .btn.secondary {
       flex: 0 0 auto;
@@ -208,7 +232,9 @@
           <span class="wm">joker muji</span>
         </div>
         <div class="body">
-          <h3 class="title">Mortal Kombat 1 Theme</h3>
+          <div class="title-row">
+            <h3 class="title">Mortal Kombat 1 Theme</h3>
+          </div>
           <p class="file">Mortal.Kombat.1.Theme.pkg</p>
           <div class="actions">
             <a class="btn" href="https://github.com/Drmuji/ps4themespkg.github.io/releases/download/mortal/Mortal.Kombat.1.Theme.pkg" download="Mortal.Kombat.1.Theme.pkg">
@@ -227,7 +253,9 @@
           <span class="wm">joker muji</span>
         </div>
         <div class="body">
-          <h3 class="title">Dynamic Gogeta Blue</h3>
+          <div class="title-row">
+            <h3 class="title">Dynamic Gogeta Blue</h3>
+          </div>
           <p class="file">Dynamic.Gogeta.Blue.pkg</p>
           <div class="actions">
             <a class="btn" href="https://github.com/Drmuji/ps4themespkg.github.io/releases/download/gogeta/Dynamic.Gogeta.Blue.pkg" download="Dynamic.Gogeta.Blue.pkg">
@@ -246,7 +274,9 @@
           <span class="wm">joker muji</span>
         </div>
         <div class="body">
-          <h3 class="title">Dynamic God of War Ragnarok</h3>
+          <div class="title-row">
+            <h3 class="title">Dynamic God of War Ragnarok</h3>
+          </div>
           <p class="file">Dynamic.God.of.War.Ragnarok.1.pkg</p>
           <div class="actions">
             <a class="btn" href="https://github.com/Drmuji/ps4themespkg.github.io/releases/download/god-of-war/Dynamic.God.of.War.Ragnarok.1.pkg" download="Dynamic.God.of.War.Ragnarok.1.pkg">
@@ -265,7 +295,9 @@
           <span class="wm">joker muji</span>
         </div>
         <div class="body">
-          <h3 class="title">Grand Theft Auto VI Theme</h3>
+          <div class="title-row">
+            <h3 class="title">Grand Theft Auto VI Theme</h3>
+          </div>
           <p class="file">Grand.Theft.Auto.VI.Theme.pkg</p>
           <div class="actions">
             <a class="btn" href="https://github.com/Drmuji/ps4themespkg.github.io/releases/download/gta/Grand.Theft.Auto.VI.Theme.pkg" download="Grand.Theft.Auto.VI.Theme.pkg">
@@ -284,13 +316,45 @@
           <span class="wm">joker muji</span>
         </div>
         <div class="body">
-          <h3 class="title">Red Dead Redemption II Theme</h3>
+          <div class="title-row">
+            <h3 class="title">Red Dead Redemption II Theme</h3>
+          </div>
           <p class="file">Red.Dead.Redemption.II.Theme.pkg</p>
           <div class="actions">
             <a class="btn" href="https://github.com/Drmuji/ps4themespkg.github.io/releases/download/red2/Red.Dead.Redemption.II.Theme.pkg" download="Red.Dead.Redemption.II.Theme.pkg">
               دانلود pkg نصبی
             </a>
             <button class="btn secondary" type="button" onclick="copyPkg('https://github.com/Drmuji/ps4themespkg.github.io/releases/download/red2/Red.Dead.Redemption.II.Theme.pkg')">
+              کپی
+            </button>
+          </div>
+        </div>
+      </article>
+
+      <article class="card">
+        <div class="thumb">
+          <img src="4ThePlayers.jpg" alt="4ThePlayers Dynamisches Design" />
+          <span class="wm">joker muji</span>
+        </div>
+        <div class="body">
+          <div class="title-row">
+            <h3 class="title">4ThePlayers Dynamisches Design</h3>
+            <span class="badge-activator">نیاز به فعال‌ساز</span>
+          </div>
+          <p class="file">4ThePlayers.-.Dynamisches.Design_1.pkg + _2.pkg</p>
+          <div class="actions">
+            <a class="btn" href="https://github.com/Drmuji/ps4themespkg.github.io/releases/download/4theplayers/4ThePlayers.-.Dynamisches.Design_1.pkg" download="4ThePlayers.-.Dynamisches.Design_1.pkg">
+              ۱. دانلود تم اصلی
+            </a>
+            <button class="btn secondary" type="button" onclick="copyPkg('https://github.com/Drmuji/ps4themespkg.github.io/releases/download/4theplayers/4ThePlayers.-.Dynamisches.Design_1.pkg')">
+              کپی
+            </button>
+          </div>
+          <div class="actions">
+            <a class="btn activator" href="https://github.com/Drmuji/ps4themespkg.github.io/releases/download/4theplayers/4ThePlayers.-.Dynamisches.Design_2.pkg" download="4ThePlayers.-.Dynamisches.Design_2.pkg">
+              ۲. دانلود فعال‌ساز
+            </a>
+            <button class="btn secondary" type="button" onclick="copyPkg('https://github.com/Drmuji/ps4themespkg.github.io/releases/download/4theplayers/4ThePlayers.-.Dynamisches.Design_2.pkg')">
               کپی
             </button>
           </div>
