@@ -3,396 +3,1219 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>JokerMuji PS4 Themes Store | Arshive Bartar</title>
+  <title>PS4 Themes PKG — joker muji</title>
   <style>
     :root {
-      --bg: #070913;
-      --panel: #0e1326;
-      --card: #131a33;
-      --neon-cyan: #00f5ff;
-      --neon-pink: #ff2a85;
-      --neon-purple: #9d4edd;
-      --text: #eef4ff;
-      --muted: #9fb0d4;
-      --border: rgba(0, 245, 255, 0.28);
+      --host-bg: url("background.png");
     }
-
     * { box-sizing: border-box; }
-
     body {
       margin: 0;
-      font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
-      background:
-        radial-gradient(circle at 15% 10%, rgba(255, 42, 133, 0.16), transparent 40%),
-        radial-gradient(circle at 85% 20%, rgba(0, 245, 255, 0.16), transparent 45%),
-        var(--bg);
-      color: var(--text);
       min-height: 100vh;
+      padding: 22px 22px 72px;
+      color: #f3f5ff;
+      font-family: system-ui, -apple-system, sans-serif;
+      background:
+        radial-gradient(circle at 20% 15%, rgba(56, 189, 248, 0.22), transparent 42%),
+        radial-gradient(circle at 80% 85%, rgba(139, 92, 246, 0.24), transparent 45%),
+        linear-gradient(rgba(5, 10, 24, 0.65), rgba(5, 10, 24, 0.82)),
+        var(--host-bg) center / cover fixed no-repeat;
     }
-
-    .tg-banner {
-      background: linear-gradient(90deg, rgba(255, 42, 133, 0.22), rgba(157, 78, 221, 0.22), rgba(0, 245, 255, 0.22));
-      border-bottom: 1px solid var(--border);
-      padding: 10px 16px;
-      text-align: center;
-      font-size: 0.92rem;
+    .wrap {
+      max-width: 1200px;
+      margin: 0 auto;
     }
-
-    .tg-banner a {
-      color: var(--neon-cyan);
-      text-decoration: none;
-      font-weight: 700;
-    }
-
-    header {
-      max-width: 1280px;
-      margin: 24px auto 12px;
-      padding: 0 16px;
+    .header {
       display: flex;
-      flex-wrap: wrap;
-      gap: 14px;
       align-items: center;
       justify-content: space-between;
-    }
-
-    h1 {
-      margin: 0;
-      font-size: clamp(1.35rem, 3vw, 2rem);
-      text-shadow: 0 0 14px rgba(0, 245, 255, 0.45);
-    }
-
-    .stats {
-      color: var(--muted);
-      font-size: 0.92rem;
-    }
-
-    .controls {
-      max-width: 1280px;
-      margin: 0 auto 20px;
-      padding: 0 16px;
-      display: flex;
+      gap: 14px;
       flex-wrap: wrap;
-      gap: 10px;
-      align-items: center;
+      margin-bottom: 20px;
+      padding: 14px 18px;
+      border-radius: 14px;
+      background: rgba(8, 16, 36, 0.78);
+      border: 1px solid rgba(56, 189, 248, 0.48);
+      backdrop-filter: blur(10px);
     }
-
-    .search-input {
-      flex: 1 1 260px;
-      background: var(--panel);
-      border: 1px solid var(--border);
-      color: var(--text);
-      padding: 11px 14px;
-      border-radius: 12px;
-      outline: none;
-      font-size: 0.95rem;
-    }
-
-    .search-input:focus {
-      border-color: var(--neon-cyan);
-      box-shadow: 0 0 0 3px rgba(0, 245, 255, 0.14);
-    }
-
-    .bgm-bar {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      background: var(--panel);
-      border: 1px solid rgba(255, 42, 133, 0.35);
-      padding: 8px 12px;
-      border-radius: 12px;
-      font-size: 0.88rem;
-    }
-
-    .btn {
-      background: linear-gradient(135deg, var(--neon-purple), var(--neon-pink));
-      color: #fff;
-      border: none;
-      border-radius: 9px;
-      padding: 8px 12px;
-      cursor: pointer;
-      font-weight: 600;
-      font-size: 0.85rem;
-      text-decoration: none;
+    .tg-banner {
       display: inline-flex;
       align-items: center;
-      justify-content: center;
-      gap: 6px;
+      gap: 8px;
+      padding: 9px 16px;
+      border-radius: 999px;
+      text-decoration: none;
+      font-size: 13.5px;
+      font-weight: 800;
+      color: #f3f5ff;
+      background: rgba(6, 12, 26, 0.92);
+      border: 1px solid rgba(56, 189, 248, 0.82);
+      box-shadow:
+        0 0 14px rgba(56, 189, 248, 0.4),
+        0 0 24px rgba(232, 121, 249, 0.24);
+      white-space: nowrap;
+      transition: transform 0.15s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+      animation: tgBorderNeon 6s linear infinite;
     }
-
-    .btn.secondary {
-      background: rgba(0, 245, 255, 0.12);
-      border: 1px solid rgba(0, 245, 255, 0.45);
-      color: var(--neon-cyan);
+    .tg-banner:hover {
+      transform: translateY(-1px);
+      box-shadow:
+        0 0 18px rgba(56, 189, 248, 0.72),
+        0 0 28px rgba(244, 114, 182, 0.35);
     }
-
+    .tg-banner .tg-id {
+      direction: ltr;
+      unicode-bidi: isolate;
+      background: linear-gradient(90deg, #38bdf8, #e879f9, #34d399, #facc15, #38bdf8);
+      background-size: 220% 100%;
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      animation: neonShift 5.5s linear infinite;
+    }
+    .tg-icon {
+      width: 20px;
+      height: 20px;
+      flex-shrink: 0;
+    }
+    @keyframes tgBorderNeon {
+      0%, 100% { border-color: rgba(56, 189, 248, 0.85); }
+      33% { border-color: rgba(232, 121, 249, 0.88); }
+      66% { border-color: rgba(52, 211, 153, 0.88); }
+    }
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .brand {
+      margin: 0;
+      font-size: 19px;
+      font-weight: 900;
+      direction: ltr;
+      text-align: left;
+    }
+    .sub {
+      margin: 4px 0 0;
+      font-size: 12.5px;
+      font-weight: 700;
+    }
+    .notice-badge {
+      padding: 11px 18px;
+      border-radius: 12px;
+      font-size: 14px;
+      font-weight: 900;
+      line-height: 1.6;
+      background: rgba(6, 12, 26, 0.9);
+      border: 1px solid rgba(56, 189, 248, 0.65);
+      box-shadow:
+        0 0 14px rgba(56, 189, 248, 0.35),
+        0 0 26px rgba(244, 114, 182, 0.22),
+        0 6px 18px rgba(0, 0, 0, 0.4);
+    }
+    .bgm-btn {
+      padding: 10px 16px;
+      border-radius: 999px;
+      border: 1px solid rgba(56, 189, 248, 0.72);
+      background: rgba(6, 12, 26, 0.92);
+      color: #f3f5ff;
+      font-size: 12.5px;
+      font-weight: 800;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+    .bgm-btn.playing {
+      border-color: rgba(74, 222, 128, 0.9);
+      box-shadow: 0 0 14px rgba(34, 197, 94, 0.45);
+    }
+    .neon-rainbow {
+      background: linear-gradient(90deg, #38bdf8, #818cf8, #e879f9, #f472b6, #facc15, #34d399, #38bdf8);
+      background-size: 220% 100%;
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      text-shadow: 0 0 16px rgba(129, 140, 248, 0.45);
+      animation: neonShift 6s linear infinite;
+    }
+    .neon-sub {
+      background: linear-gradient(90deg, #34d399, #38bdf8, #a78bfa, #f472b6, #facc15, #34d399);
+      background-size: 240% 100%;
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      text-shadow: 0 0 12px rgba(56, 189, 248, 0.35);
+      animation: neonShift 7.5s linear infinite reverse;
+    }
+    @keyframes neonShift {
+      0% { background-position: 0% 50%; }
+      100% { background-position: 220% 50%; }
+    }
     .grid {
-      max-width: 1280px;
-      margin: 0 auto 56px;
-      padding: 0 16px;
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(265px, 1fr));
-      gap: 18px;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 20px;
+      align-items: start;
     }
-
     .card {
-      background: var(--card);
-      border: 1px solid var(--border);
+      background: rgba(9, 17, 38, 0.82);
+      border: 1px solid rgba(56, 189, 248, 0.55);
       border-radius: 16px;
       overflow: hidden;
-      display: flex;
-      flex-direction: column;
-      transition: transform 0.2s ease, box-shadow 0.2s ease;
+      backdrop-filter: blur(10px);
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.5);
     }
-
-    .card:hover {
-      transform: translateY(-4px);
-      box-shadow: 0 10px 28px rgba(0, 245, 255, 0.14);
-    }
-
-    .cover-wrap {
+    .thumb {
       position: relative;
-      aspect-ratio: 16 / 10;
-      background: #090d1c;
+      aspect-ratio: 16 / 9;
+      background: #060b18;
       overflow: hidden;
     }
-
-    .cover-wrap img {
+    .thumb img {
       width: 100%;
       height: 100%;
       object-fit: cover;
       display: block;
     }
-
-    .badge {
+    .wm {
       position: absolute;
-      top: 10px;
-      left: 10px;
-      background: rgba(7, 9, 19, 0.82);
-      border: 1px solid rgba(0, 245, 255, 0.45);
-      color: var(--neon-cyan);
-      font-size: 0.75rem;
-      padding: 3px 8px;
+      left: 12px;
+      bottom: 12px;
+      padding: 4px 12px;
       border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+      color: #fff;
+      background: rgba(6, 12, 26, 0.85);
+      border: 1px solid rgba(56, 189, 248, 0.75);
+      pointer-events: none;
     }
-
-    .card-body {
-      padding: 14px;
+    .body {
+      padding: 14px 16px;
+    }
+    .title-row {
       display: flex;
-      flex-direction: column;
-      gap: 10px;
-      flex: 1;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 6px;
     }
-
     .title {
       margin: 0;
-      font-size: 1rem;
-      line-height: 1.4;
+      font-size: 16px;
+      font-weight: 800;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
     }
-
-    .meta {
-      font-size: 0.78rem;
-      color: var(--muted);
+    .badge-activator {
+      flex: 0 0 auto;
+      padding: 3px 11px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 900;
+      white-space: nowrap;
+      background: rgba(6, 12, 26, 0.92);
+      border: 1px solid rgba(74, 222, 128, 0.85);
+      animation: activatorNeon 5s ease-in-out infinite;
+    }
+    .badge-activator span {
+      background: linear-gradient(90deg, #4ade80, #fb923c, #38bdf8, #c084fc, #f97316, #4ade80);
+      background-size: 240% 100%;
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      animation: neonShift 5.5s linear infinite;
+    }
+    @keyframes activatorNeon {
+      0%, 100% {
+        border-color: rgba(74, 222, 128, 0.85);
+        box-shadow: 0 0 12px rgba(34, 197, 94, 0.45);
+      }
+      50% {
+        border-color: rgba(251, 146, 60, 0.95);
+        box-shadow: 0 0 16px rgba(249, 115, 22, 0.55);
+      }
+    }
+    .file {
+      margin: 0 0 12px;
+      font-size: 11px;
+      color: #93c5fd;
       direction: ltr;
       text-align: left;
-      word-break: break-all;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
     }
-
     .actions {
-      margin-top: auto;
-      display: grid;
-      grid-template-columns: 1fr;
+      display: flex;
       gap: 8px;
     }
-
-    .actions.two-col {
-      grid-template-columns: 1fr 1fr;
+    .actions + .actions {
+      margin-top: 8px;
+    }
+    .btn {
+      flex: 1;
+      text-align: center;
+      padding: 10px 12px;
+      border: 0;
+      border-radius: 10px;
+      text-decoration: none;
+      font-size: 13px;
+      font-weight: 700;
+      color: #fff;
+      background: linear-gradient(135deg, #2563eb, #0284c7);
+      cursor: pointer;
+    }
+    .btn.activator {
+      background: linear-gradient(135deg, #16a34a, #059669);
+    }
+    .btn.secondary {
+      flex: 0 0 auto;
+      padding: 10px 16px;
+      background: rgba(15, 23, 42, 0.94);
+      border: 1px solid rgba(148, 163, 184, 0.5);
+    }
+    .toast {
+      position: fixed;
+      left: 50%;
+      bottom: 18px;
+      transform: translateX(-50%);
+      padding: 10px 16px;
+      border-radius: 10px;
+      background: #0284c7;
+      color: #fff;
+      font-size: 13px;
+      font-weight: 600;
+      display: none;
+      z-index: 50;
+    }
+    @media (max-width: 960px) {
+      .header {
+        justify-content: center;
+        text-align: center;
+      }
+      .brand {
+        text-align: center;
+      }
+    }
+    @media (max-width: 720px) {
+      .grid {
+        grid-template-columns: 1fr;
+      }
+      .header-actions {
+        width: 100%;
+      }
+      .notice-badge {
+        flex: 1;
+        text-align: center;
+      }
     }
   </style>
 </head>
 <body>
-  <div class="tg-banner">
-    آرشیو فیلم و سریال 4K / Remux در تلگرام:
-    <a href="https://t.me/arshive_bartar" target="_blank" rel="noopener">@arshive_bartar</a>
+  <div class="wrap">
+    <header class="header">
+      <div>
+        <h1 class="brand"><span class="neon-rainbow">joker muji — PS4 Themes Store</span></h1>
+        <p class="sub"><span class="neon-sub">دانلود با گوشی یا PC و نصب از طریق فلش یا GoldHEN</span></p>
+      </div>
+
+      <a class="tg-banner" href="https://t.me/arshive_bartar" target="_blank" rel="noopener noreferrer">
+        <svg class="tg-icon" viewBox="0 0 24 24" aria-hidden="true">
+          <circle cx="12" cy="12" r="12" fill="#2AABEE"/>
+          <path d="M5.49 11.83l11.63-4.48c.54-.2 1.01.13.84.95l-1.98 9.33c-.15.67-.54.83-1.09.52l-3.02-2.23-1.46 1.4c-.16.16-.3.3-.61.3l.22-3.08 5.6-5.06c.24-.22-.05-.34-.38-.12l-6.92 4.36-2.98-.93c-.65-.2-.66-.65.14-.96z" fill="#fff"/>
+        </svg>
+        <span class="neon-rainbow">همه چیز اینجاست</span>
+        <span class="tg-id">@arshive_bartar</span>
+      </a>
+
+      <div class="header-actions">
+        <div class="notice-badge">
+          <span class="neon-rainbow">تم‌هایی که فعالساز دارند اول فایل اصلی نصب شود سپس فعالساز را نصب کنید</span>
+        </div>
+        <button id="bgmBtn" class="bgm-btn" type="button" onclick="toggleBgm()">♫ موزیک</button>
+      </div>
+    </header>
+
+    <audio id="bgmAudio" src="theme-music.mp3" loop preload="metadata"></audio>
+
+    <div class="grid">
+      <article class="card">
+        <div class="thumb">
+          <img src="mortal.jpg" alt="Mortal Kombat 1 Theme" />
+          <span class="wm">joker muji</span>
+        </div>
+        <div class="body">
+          <div class="title-row">
+            <h3 class="title">Mortal Kombat 1 Theme</h3>
+          </div>
+          <p class="file">Mortal.Kombat.1.Theme.pkg</p>
+          <div class="actions">
+            <a class="btn" href="https://github.com/Drmuji/ps4themespkg.github.io/releases/download/mortal/Mortal.Kombat.1.Theme.pkg" download="Mortal.Kombat.1.Theme.pkg">
+              دانلود pkg نصبی
+            </a>
+            <button class="btn secondary" type="button" onclick="copyPkg('https://github.com/Drmuji/ps4themespkg.github.io/releases/download/mortal/Mortal.Kombat.1.Theme.pkg')">
+              کپی
+            </button>
+          </div>
+        </div>
+      </article>
+
+      <article class="card">
+        <div class="thumb">
+          <img src="dynamic.jpg" alt="Dynamic Gogeta Blue" />
+          <span class="wm">joker muji</span>
+        </div>
+        <div class="body">
+          <div class="title-row">
+            <h3 class="title">Dynamic Gogeta Blue</h3>
+          </div>
+          <p class="file">Dynamic.Gogeta.Blue.pkg</p>
+          <div class="actions">
+            <a class="btn" href="https://github.com/Drmuji/ps4themespkg.github.io/releases/download/gogeta/Dynamic.Gogeta.Blue.pkg" download="Dynamic.Gogeta.Blue.pkg">
+              دانلود pkg نصبی
+            </a>
+            <button class="btn secondary" type="button" onclick="copyPkg('https://github.com/Drmuji/ps4themespkg.github.io/releases/download/gogeta/Dynamic.Gogeta.Blue.pkg')">
+              کپی
+            </button>
+          </div>
+        </div>
+      </article>
+
+      <article class="card">
+        <div class="thumb">
+          <img src="god.jpg" alt="Dynamic God of War Ragnarok" />
+          <span class="wm">joker muji</span>
+        </div>
+        <div class="body">
+          <div class="title-row">
+            <h3 class="title">Dynamic God of War Ragnarok</h3>
+          </div>
+          <p class="file">Dynamic.God.of.War.Ragnarok.1.pkg</p>
+          <div class="actions">
+            <a class="btn" href="https://github.com/Drmuji/ps4themespkg.github.io/releases/download/god-of-war/Dynamic.God.of.War.Ragnarok.1.pkg" download="Dynamic.God.of.War.Ragnarok.1.pkg">
+              دانلود pkg نصبی
+            </a>
+            <button class="btn secondary" type="button" onclick="copyPkg('https://github.com/Drmuji/ps4themespkg.github.io/releases/download/god-of-war/Dynamic.God.of.War.Ragnarok.1.pkg')">
+              کپی
+            </button>
+          </div>
+        </div>
+      </article>
+
+      <article class="card">
+        <div class="thumb">
+          <img src="gtavi.jpg" alt="Grand Theft Auto VI Theme" />
+          <span class="wm">joker muji</span>
+        </div>
+        <div class="body">
+          <div class="title-row">
+            <h3 class="title">Grand Theft Auto VI Theme</h3>
+          </div>
+          <p class="file">Grand.Theft.Auto.VI.Theme.pkg</p>
+          <div class="actions">
+            <a class="btn" href="https://github.com/Drmuji/ps4themespkg.github.io/releases/download/gta/Grand.Theft.Auto.VI.Theme.pkg" download="Grand.Theft.Auto.VI.Theme.pkg">
+              دانلود pkg نصبی
+            </a>
+            <button class="btn secondary" type="button" onclick="copyPkg('https://github.com/Drmuji/ps4themespkg.github.io/releases/download/gta/Grand.Theft.Auto.VI.Theme.pkg')">
+              کپی
+            </button>
+          </div>
+        </div>
+      </article>
+
+      <article class="card">
+        <div class="thumb">
+          <img src="red.jpg" alt="Red Dead Redemption II Theme" />
+          <span class="wm">joker muji</span>
+        </div>
+        <div class="body">
+          <div class="title-row">
+            <h3 class="title">Red Dead Redemption II Theme</h3>
+          </div>
+          <p class="file">Red.Dead.Redemption.II.Theme.pkg</p>
+          <div class="actions">
+            <a class="btn" href="https://github.com/Drmuji/ps4themespkg.github.io/releases/download/red2/Red.Dead.Redemption.II.Theme.pkg" download="Red.Dead.Redemption.II.Theme.pkg">
+              دانلود pkg نصبی
+            </a>
+            <button class="btn secondary" type="button" onclick="copyPkg('https://github.com/Drmuji/ps4themespkg.github.io/releases/download/red2/Red.Dead.Redemption.II.Theme.pkg')">
+              کپی
+            </button>
+          </div>
+        </div>
+      </article>
+
+      <article class="card">
+        <div class="thumb">
+          <img src="4theplayers.jpg" alt="4ThePlayers Dynamisches Design" />
+          <span class="wm">joker muji</span>
+        </div>
+        <div class="body">
+          <div class="title-row">
+            <h3 class="title">4ThePlayers Dynamisches Design</h3>
+            <span class="badge-activator"><span>نیاز به فعال‌ساز</span></span>
+          </div>
+          <p class="file">4ThePlayers.-.Dynamisches.Design_1.pkg + _2.pkg</p>
+          <div class="actions">
+            <a class="btn" href="https://github.com/Drmuji/ps4themespkg.github.io/releases/download/4theplayers/4ThePlayers.-.Dynamisches.Design_1.pkg" download="4ThePlayers.-.Dynamisches.Design_1.pkg">
+              ۱. دانلود تم اصلی
+            </a>
+            <button class="btn secondary" type="button" onclick="copyPkg('https://github.com/Drmuji/ps4themespkg.github.io/releases/download/4theplayers/4ThePlayers.-.Dynamisches.Design_1.pkg')">
+              کپی
+            </button>
+          </div>
+          <div class="actions">
+            <a class="btn activator" href="https://github.com/Drmuji/ps4themespkg.github.io/releases/download/4theplayers/4ThePlayers.-.Dynamisches.Design_2.pkg" download="4ThePlayers.-.Dynamisches.Design_2.pkg">
+              ۲. دانلود فعال‌ساز
+            </a>
+            <button class="btn secondary" type="button" onclick="copyPkg('https://github.com/Drmuji/ps4themespkg.github.io/releases/download/4theplayers/4ThePlayers.-.Dynamisches.Design_2.pkg')">
+              کپی
+            </button>
+          </div>
+        </div>
+      </article>
+
+      <article class="card">
+        <div class="thumb">
+          <img src="village.jpg" alt="Ar-Nat Village Theme" />
+          <span class="wm">joker muji</span>
+        </div>
+        <div class="body">
+          <div class="title-row">
+            <h3 class="title">Ar-Nat Village Theme</h3>
+            <span class="badge-activator"><span>نیاز به فعال‌ساز</span></span>
+          </div>
+          <p class="file">Ar-Nat.-.Village_1.pkg + _2.pkg</p>
+          <div class="actions">
+            <a class="btn" href="https://github.com/Drmuji/ps4themespkg.github.io/releases/download/village/Ar-Nat.-.Village_1.pkg" download="Ar-Nat.-.Village_1.pkg">
+              ۱. دانلود تم اصلی
+            </a>
+            <button class="btn secondary" type="button" onclick="copyPkg('https://github.com/Drmuji/ps4themespkg.github.io/releases/download/village/Ar-Nat.-.Village_1.pkg')">
+              کپی
+            </button>
+          </div>
+          <div class="actions">
+            <a class="btn activator" href="https://github.com/Drmuji/ps4themespkg.github.io/releases/download/village/Ar-Nat.-.Village_2.pkg" download="Ar-Nat.-.Village_2.pkg">
+              ۲. دانلود فعال‌ساز
+            </a>
+            <button class="btn secondary" type="button" onclick="copyPkg('https://github.com/Drmuji/ps4themespkg.github.io/releases/download/village/Ar-Nat.-.Village_2.pkg')">
+              کپی
+            </button>
+          </div>
+        </div>
+      </article>
+
+      <article class="card">
+        <div class="thumb">
+          <img src="odyssey.jpg" alt="Assassin's Creed Odyssey Vista Theme" />
+          <span class="wm">joker muji</span>
+        </div>
+        <div class="body">
+          <div class="title-row">
+            <h3 class="title">Assassin's Creed Odyssey Vista Theme</h3>
+            <span class="badge-activator"><span>نیاز به فعال‌ساز</span></span>
+          </div>
+          <p class="file">Assassin.s.Creed.-.Odyssey.-.Vista_1.pkg + _2.pkg</p>
+          <div class="actions">
+            <a class="btn" href="https://github.com/Drmuji/ps4themespkg.github.io/releases/download/odyssey/Assassin.s.Creed.-.Odyssey.-.Vista_1.pkg" download="Assassin.s.Creed.-.Odyssey.-.Vista_1.pkg">
+              ۱. دانلود تم اصلی
+            </a>
+            <button class="btn secondary" type="button" onclick="copyPkg('https://github.com/Drmuji/ps4themespkg.github.io/releases/download/odyssey/Assassin.s.Creed.-.Odyssey.-.Vista_1.pkg')">
+              کپی
+            </button>
+          </div>
+          <div class="actions">
+            <a class="btn activator" href="https://github.com/Drmuji/ps4themespkg.github.io/releases/download/odyssey/Assassin.s.Creed.-.Odyssey.-.Vista_2.pkg" download="Assassin.s.Creed.-.Odyssey.-.Vista_2.pkg">
+              ۲. دانلود فعال‌ساز
+            </a>
+            <button class="btn secondary" type="button" onclick="copyPkg('https://github.com/Drmuji/ps4themespkg.github.io/releases/download/odyssey/Assassin.s.Creed.-.Odyssey.-.Vista_2.pkg')">
+              کپی
+            </button>
+          </div>
+        </div>
+      </article>
+
+      <article class="card">
+        <div class="thumb">
+          <img src="odyssey2.jpg" alt="Assassin's Creed Odyssey Theme" />
+          <span class="wm">joker muji</span>
+        </div>
+        <div class="body">
+          <div class="title-row">
+            <h3 class="title">Assassin's Creed Odyssey Theme</h3>
+            <span class="badge-activator"><span>نیاز به فعال‌ساز</span></span>
+          </div>
+          <p class="file">Assassin.s.Creed.-.Odyssey_1.pkg + _2.pkg</p>
+          <div class="actions">
+            <a class="btn" href="https://github.com/Drmuji/ps4themespkg.github.io/releases/download/odyssey-2/Assassin.s.Creed.-.Odyssey_1.pkg" download="Assassin.s.Creed.-.Odyssey_1.pkg">
+              ۱. دانلود تم اصلی
+            </a>
+            <button class="btn secondary" type="button" onclick="copyPkg('https://github.com/Drmuji/ps4themespkg.github.io/releases/download/odyssey-2/Assassin.s.Creed.-.Odyssey_1.pkg')">
+              کپی
+            </button>
+          </div>
+          <div class="actions">
+            <a class="btn activator" href="https://github.com/Drmuji/ps4themespkg.github.io/releases/download/odyssey-2/Assassin.s.Creed.-.Odyssey_2.pkg" download="Assassin.s.Creed.-.Odyssey_2.pkg">
+              ۲. دانلود فعال‌ساز
+            </a>
+            <button class="btn secondary" type="button" onclick="copyPkg('https://github.com/Drmuji/ps4themespkg.github.io/releases/download/odyssey-2/Assassin.s.Creed.-.Odyssey_2.pkg')">
+              کپی
+            </button>
+          </div>
+        </div>
+      </article>
+
+      <article class="card">
+        <div class="thumb">
+          <img src="batman.jpg" alt="Batman Arkham Knight Hero Villain Theme" />
+          <span class="wm">joker muji</span>
+        </div>
+        <div class="body">
+          <div class="title-row">
+            <h3 class="title">Batman Arkham Knight Hero Villain Theme</h3>
+            <span class="badge-activator"><span>نیاز به فعال‌ساز</span></span>
+          </div>
+          <p class="file">Batman.-.Arkham.Knight.-.Hero.Villain.-.PS.Plus.Exclusive_1.pkg + _2.pkg</p>
+          <div class="actions">
+            <a class="btn" href="https://github.com/Drmuji/ps4themespkg.github.io/releases/download/batman/Batman.-.Arkham.Knight.-.Hero.Villain.-.PS.Plus.Exclusive_1.pkg" download="Batman.-.Arkham.Knight.-.Hero.Villain.-.PS.Plus.Exclusive_1.pkg">
+              ۱. دانلود تم اصلی
+            </a>
+            <button class="btn secondary" type="button" onclick="copyPkg('https://github.com/Drmuji/ps4themespkg.github.io/releases/download/batman/Batman.-.Arkham.Knight.-.Hero.Villain.-.PS.Plus.Exclusive_1.pkg')">
+              کپی
+            </button>
+          </div>
+          <div class="actions">
+            <a class="btn activator" href="https://github.com/Drmuji/ps4themespkg.github.io/releases/download/batman/Batman.-.Arkham.Knight.-.Hero.Villain.-.PS.Plus.Exclusive_2.pkg" download="Batman.-.Arkham.Knight.-.Hero.Villain.-.PS.Plus.Exclusive_2.pkg">
+              ۲. دانلود فعال‌ساز
+            </a>
+            <button class="btn secondary" type="button" onclick="copyPkg('https://github.com/Drmuji/ps4themespkg.github.io/releases/download/batman/Batman.-.Arkham.Knight.-.Hero.Villain.-.PS.Plus.Exclusive_2.pkg')">
+              کپی
+            </button>
+          </div>
+        </div>
+      </article>
+
+      <article class="card">
+        <div class="thumb">
+          <img src="batman2.jpg" alt="Batman Arkham Knight Pre-Order Theme" />
+          <span class="wm">joker muji</span>
+        </div>
+        <div class="body">
+          <div class="title-row">
+            <h3 class="title">Batman Arkham Knight Pre-Order Theme</h3>
+            <span class="badge-activator"><span>نیاز به فعال‌ساز</span></span>
+          </div>
+          <p class="file">Batman.-.Arkham.Knight.-.Pre-Order_1.pkg + _2.pkg</p>
+          <div class="actions">
+            <a class="btn" href="https://github.com/Drmuji/ps4themespkg.github.io/releases/download/batman2/Batman.-.Arkham.Knight.-.Pre-Order_1.pkg" download="Batman.-.Arkham.Knight.-.Pre-Order_1.pkg">
+              ۱. دانلود تم اصلی
+            </a>
+            <button class="btn secondary" type="button" onclick="copyPkg('https://github.com/Drmuji/ps4themespkg.github.io/releases/download/batman2/Batman.-.Arkham.Knight.-.Pre-Order_1.pkg')">
+              کپی
+            </button>
+          </div>
+          <div class="actions">
+            <a class="btn activator" href="https://github.com/Drmuji/ps4themespkg.github.io/releases/download/batman2/Batman.-.Arkham.Knight.-.Pre-Order_2.pkg" download="Batman.-.Arkham.Knight.-.Pre-Order_2.pkg">
+              ۲. دانلود فعال‌ساز
+            </a>
+            <button class="btn secondary" type="button" onclick="copyPkg('https://github.com/Drmuji/ps4themespkg.github.io/releases/download/batman2/Batman.-.Arkham.Knight.-.Pre-Order_2.pkg')">
+              کپی
+            </button>
+          </div>
+        </div>
+      </article>
+
+      <article class="card">
+        <div class="thumb">
+          <img src="bloodborne.jpg" alt="Bloodborne The Old Hunters Theme" />
+          <span class="wm">joker muji</span>
+        </div>
+        <div class="body">
+          <div class="title-row">
+            <h3 class="title">Bloodborne The Old Hunters Theme</h3>
+            <span class="badge-activator"><span>نیاز به فعال‌ساز</span></span>
+          </div>
+          <p class="file">Bloodborne.-.The.Old.Hunters_1.pkg + _2.pkg</p>
+          <div class="actions">
+            <a class="btn" href="https://github.com/Drmuji/ps4themespkg.github.io/releases/download/bloodborne/Bloodborne.-.The.Old.Hunters_1.pkg" download="Bloodborne.-.The.Old.Hunters_1.pkg">
+              ۱. دانلود تم اصلی
+            </a>
+            <button class="btn secondary" type="button" onclick="copyPkg('https://github.com/Drmuji/ps4themespkg.github.io/releases/download/bloodborne/Bloodborne.-.The.Old.Hunters_1.pkg')">
+              کپی
+            </button>
+          </div>
+          <div class="actions">
+            <a class="btn activator" href="https://github.com/Drmuji/ps4themespkg.github.io/releases/download/bloodborne/Bloodborne.-.The.Old.Hunters_2.pkg" download="Bloodborne.-.The.Old.Hunters_2.pkg">
+              ۲. دانلود فعال‌ساز
+            </a>
+            <button class="btn secondary" type="button" onclick="copyPkg('https://github.com/Drmuji/ps4themespkg.github.io/releases/download/bloodborne/Bloodborne.-.The.Old.Hunters_2.pkg')">
+              کپی
+            </button>
+          </div>
+        </div>
+      </article>
+
+      <article class="card">
+        <div class="thumb">
+          <img src="borderlands.jpg" alt="Borderlands The Handsome Collection Theme" />
+          <span class="wm">joker muji</span>
+        </div>
+        <div class="body">
+          <div class="title-row">
+            <h3 class="title">Borderlands The Handsome Collection Theme</h3>
+            <span class="badge-activator"><span>نیاز به فعال‌ساز</span></span>
+          </div>
+          <p class="file">Borderlands.-.The.Handsome.Collection_1.pkg + _2.pkg</p>
+          <div class="actions">
+            <a class="btn" href="https://github.com/Drmuji/ps4themespkg.github.io/releases/download/borderlands/Borderlands.-.The.Handsome.Collection_1.pkg" download="Borderlands.-.The.Handsome.Collection_1.pkg">
+              ۱. دانلود تم اصلی
+            </a>
+            <button class="btn secondary" type="button" onclick="copyPkg('https://github.com/Drmuji/ps4themespkg.github.io/releases/download/borderlands/Borderlands.-.The.Handsome.Collection_1.pkg')">
+              کپی
+            </button>
+          </div>
+          <div class="actions">
+            <a class="btn activator" href="https://github.com/Drmuji/ps4themespkg.github.io/releases/download/borderlands/Borderlands.-.The.Handsome.Collection_2.pkg" download="Borderlands.-.The.Handsome.Collection_2.pkg">
+              ۲. دانلود فعال‌ساز
+            </a>
+            <button class="btn secondary" type="button" onclick="copyPkg('https://github.com/Drmuji/ps4themespkg.github.io/releases/download/borderlands/Borderlands.-.The.Handsome.Collection_2.pkg')">
+              کپی
+            </button>
+          </div>
+        </div>
+      </article>
+
+      <article class="card">
+        <div class="thumb">
+          <img src="blackops3.jpg" alt="Call of Duty Black Ops 3 DLC 2 Eclipse Theme" />
+          <span class="wm">joker muji</span>
+        </div>
+        <div class="body">
+          <div class="title-row">
+            <h3 class="title">Call of Duty Black Ops 3 DLC 2 Eclipse Theme</h3>
+            <span class="badge-activator"><span>نیاز به فعال‌ساز</span></span>
+          </div>
+          <p class="file">Call.of.Duty.-.Black.Ops.3.-.DLC.2.-.Eclipse_1.pkg + _2.pkg</p>
+          <div class="actions">
+            <a class="btn" href="https://github.com/Drmuji/ps4themespkg.github.io/releases/download/blackops3/Call.of.Duty.-.Black.Ops.3.-.DLC.2.-.Eclipse_1.pkg" download="Call.of.Duty.-.Black.Ops.3.-.DLC.2.-.Eclipse_1.pkg">
+              ۱. دانلود تم اصلی
+            </a>
+            <button class="btn secondary" type="button" onclick="copyPkg('https://github.com/Drmuji/ps4themespkg.github.io/releases/download/blackops3/Call.of.Duty.-.Black.Ops.3.-.DLC.2.-.Eclipse_1.pkg')">
+              کپی
+            </button>
+          </div>
+          <div class="actions">
+            <a class="btn activator" href="https://github.com/Drmuji/ps4themespkg.github.io/releases/download/blackops3/Call.of.Duty.-.Black.Ops.3.-.DLC.2.-.Eclipse_2.pkg" download="Call.of.Duty.-.Black.Ops.3.-.DLC.2.-.Eclipse_2.pkg">
+              ۲. دانلود فعال‌ساز
+            </a>
+            <button class="btn secondary" type="button" onclick="copyPkg('https://github.com/Drmuji/ps4themespkg.github.io/releases/download/blackops3/Call.of.Duty.-.Black.Ops.3.-.DLC.2.-.Eclipse_2.pkg')">
+              کپی
+            </button>
+          </div>
+        </div>
+      </article>
+
+      <article class="card">
+        <div class="thumb">
+          <img src="blackopss.png" alt="Call of Duty Black Ops 3 DLC 3 Stalingrad Theme" />
+          <span class="wm">joker muji</span>
+        </div>
+        <div class="body">
+          <div class="title-row">
+            <h3 class="title">Call of Duty Black Ops 3 DLC 3 Stalingrad Theme</h3>
+            <span class="badge-activator"><span>نیاز به فعال‌ساز</span></span>
+          </div>
+          <p class="file">Call.of.Duty.-.Black.Ops.3.-.DLC.3.-.Stalingrad_1.pkg + _2.pkg</p>
+          <div class="actions">
+            <a class="btn" href="https://github.com/Drmuji/ps4themespkg.github.io/releases/download/blackops/Call.of.Duty.-.Black.Ops.3.-.DLC.3.-.Stalingrad_1.pkg" download="Call.of.Duty.-.Black.Ops.3.-.DLC.3.-.Stalingrad_1.pkg">
+              ۱. دانلود تم اصلی
+            </a>
+            <button class="btn secondary" type="button" onclick="copyPkg('https://github.com/Drmuji/ps4themespkg.github.io/releases/download/blackops/Call.of.Duty.-.Black.Ops.3.-.DLC.3.-.Stalingrad_1.pkg')">
+              کپی
+            </button>
+          </div>
+          <div class="actions">
+            <a class="btn activator" href="https://github.com/Drmuji/ps4themespkg.github.io/releases/download/blackops/Call.of.Duty.-.Black.Ops.3.-.DLC.3.-.Stalingrad_2.pkg" download="Call.of.Duty.-.Black.Ops.3.-.DLC.3.-.Stalingrad_2.pkg">
+              ۲. دانلود فعال‌ساز
+            </a>
+            <button class="btn secondary" type="button" onclick="copyPkg('https://github.com/Drmuji/ps4themespkg.github.io/releases/download/blackops/Call.of.Duty.-.Black.Ops.3.-.DLC.3.-.Stalingrad_2.pkg')">
+              کپی
+            </button>
+          </div>
+        </div>
+      </article>
+
+      <article class="card">
+        <div class="thumb">
+          <img src="skyjacked.jpg" alt="Call of Duty Black Ops 3 Skyjacked Theme" />
+          <span class="wm">joker muji</span>
+        </div>
+        <div class="body">
+          <div class="title-row">
+            <h3 class="title">Call of Duty Black Ops 3 Skyjacked Theme</h3>
+            <span class="badge-activator"><span>نیاز به فعال‌ساز</span></span>
+          </div>
+          <p class="file">Call.of.Duty.-.Black.Ops.3.-.Skyjacked_1.pkg + _2.pkg</p>
+          <div class="actions">
+            <a class="btn" href="https://github.com/Drmuji/ps4themespkg.github.io/releases/download/skyjacked/Call.of.Duty.-.Black.Ops.3.-.Skyjacked_1.pkg" download="Call.of.Duty.-.Black.Ops.3.-.Skyjacked_1.pkg">
+              ۱. دانلود تم اصلی
+            </a>
+            <button class="btn secondary" type="button" onclick="copyPkg('https://github.com/Drmuji/ps4themespkg.github.io/releases/download/skyjacked/Call.of.Duty.-.Black.Ops.3.-.Skyjacked_1.pkg')">
+              کپی
+            </button>
+          </div>
+          <div class="actions">
+            <a class="btn activator" href="https://github.com/Drmuji/ps4themespkg.github.io/releases/download/skyjacked/Call.of.Duty.-.Black.Ops.3.-.Skyjacked_2.pkg" download="Call.of.Duty.-.Black.Ops.3.-.Skyjacked_2.pkg">
+              ۲. دانلود فعال‌ساز
+            </a>
+            <button class="btn secondary" type="button" onclick="copyPkg('https://github.com/Drmuji/ps4themespkg.github.io/releases/download/skyjacked/Call.of.Duty.-.Black.Ops.3.-.Skyjacked_2.pkg')">
+              کپی
+            </button>
+          </div>
+        </div>
+      </article>
+
+      <article class="card">
+        <div class="thumb">
+          <img src="black3.jpg" alt="Call of Duty Black Ops 3 Theme" />
+          <span class="wm">joker muji</span>
+        </div>
+        <div class="body">
+          <div class="title-row">
+            <h3 class="title">Call of Duty Black Ops 3 Theme</h3>
+            <span class="badge-activator"><span>نیاز به فعال‌ساز</span></span>
+          </div>
+          <p class="file">Call.of.Duty.-.Black.Ops.3_1.pkg + _2.pkg</p>
+          <div class="actions">
+            <a class="btn" href="https://github.com/Drmuji/ps4themespkg.github.io/releases/download/ops3/Call.of.Duty.-.Black.Ops.3_1.pkg" download="Call.of.Duty.-.Black.Ops.3_1.pkg">
+              ۱. دانلود تم اصلی
+            </a>
+            <button class="btn secondary" type="button" onclick="copyPkg('https://github.com/Drmuji/ps4themespkg.github.io/releases/download/ops3/Call.of.Duty.-.Black.Ops.3_1.pkg')">
+              کپی
+            </button>
+          </div>
+          <div class="actions">
+            <a class="btn activator" href="https://github.com/Drmuji/ps4themespkg.github.io/releases/download/ops3/Call.of.Duty.-.Black.Ops.3_2.pkg" download="Call.of.Duty.-.Black.Ops.3_2.pkg">
+              ۲. دانلود فعال‌ساز
+            </a>
+            <button class="btn secondary" type="button" onclick="copyPkg('https://github.com/Drmuji/ps4themespkg.github.io/releases/download/ops3/Call.of.Duty.-.Black.Ops.3_2.pkg')">
+              کپی
+            </button>
+          </div>
+        </div>
+      </article>
+
+      <article class="card">
+        <div class="thumb">
+          <img src="blackops4.jpg" alt="Call of Duty Black Ops 4 Launch Theme" />
+          <span class="wm">joker muji</span>
+        </div>
+        <div class="body">
+          <div class="title-row">
+            <h3 class="title">Call of Duty Black Ops 4 Launch Theme</h3>
+            <span class="badge-activator"><span>نیاز به فعال‌ساز</span></span>
+          </div>
+          <p class="file">Call.of.Duty.-.Black.Ops.4.-.Launch_1.pkg + _2.pkg</p>
+          <div class="actions">
+            <a class="btn" href="https://github.com/Drmuji/ps4themespkg.github.io/releases/download/ops4/Call.of.Duty.-.Black.Ops.4.-.Launch_1.pkg" download="Call.of.Duty.-.Black.Ops.4.-.Launch_1.pkg">
+              ۱. دانلود تم اصلی
+            </a>
+            <button class="btn secondary" type="button" onclick="copyPkg('https://github.com/Drmuji/ps4themespkg.github.io/releases/download/ops4/Call.of.Duty.-.Black.Ops.4.-.Launch_1.pkg')">
+              کپی
+            </button>
+          </div>
+          <div class="actions">
+            <a class="btn activator" href="https://github.com/Drmuji/ps4themespkg.github.io/releases/download/ops4/Call.of.Duty.-.Black.Ops.4.-.Launch_2.pkg" download="Call.of.Duty.-.Black.Ops.4.-.Launch_2.pkg">
+              ۲. دانلود فعال‌ساز
+            </a>
+            <button class="btn secondary" type="button" onclick="copyPkg('https://github.com/Drmuji/ps4themespkg.github.io/releases/download/ops4/Call.of.Duty.-.Black.Ops.4.-.Launch_2.pkg')">
+              کپی
+            </button>
+          </div>
+        </div>
+      </article>
+
+      <article class="card">
+        <div class="thumb">
+          <img src="endowment.jpg" alt="Call of Duty Endowment Theme" />
+          <span class="wm">joker muji</span>
+        </div>
+        <div class="body">
+          <div class="title-row">
+            <h3 class="title">Call of Duty Endowment Theme</h3>
+            <span class="badge-activator"><span>نیاز به فعال‌ساز</span></span>
+          </div>
+          <p class="file">Call.of.Duty.-.Endowment_1.pkg + _2.pkg</p>
+          <div class="actions">
+            <a class="btn" href="https://github.com/Drmuji/ps4themespkg.github.io/releases/download/end/Call.of.Duty.-.Endowment_1.pkg" download="Call.of.Duty.-.Endowment_1.pkg">
+              ۱. دانلود تم اصلی
+            </a>
+            <button class="btn secondary" type="button" onclick="copyPkg('https://github.com/Drmuji/ps4themespkg.github.io/releases/download/end/Call.of.Duty.-.Endowment_1.pkg')">
+              کپی
+            </button>
+          </div>
+          <div class="actions">
+            <a class="btn activator" href="https://github.com/Drmuji/ps4themespkg.github.io/releases/download/end/Call.of.Duty.-.Endowment_2.pkg" download="Call.of.Duty.-.Endowment_2.pkg">
+              ۲. دانلود فعال‌ساز
+            </a>
+            <button class="btn secondary" type="button" onclick="copyPkg('https://github.com/Drmuji/ps4themespkg.github.io/releases/download/end/Call.of.Duty.-.Endowment_2.pkg')">
+              کپی
+            </button>
+          </div>
+        </div>
+      </article>
+
+      <article class="card">
+        <div class="thumb">
+          <img src="infiniti.jpg" alt="Call of Duty Infinite Warfare Dynamic Theme" />
+          <span class="wm">joker muji</span>
+        </div>
+        <div class="body">
+          <div class="title-row">
+            <h3 class="title">Call of Duty Infinite Warfare Dynamic Theme</h3>
+            <span class="badge-activator"><span>نیاز به فعال‌ساز</span></span>
+          </div>
+          <p class="file">Call.of.Duty.-.Infinite.Warfare.-.Dynamic_1.pkg + _2.pkg</p>
+          <div class="actions">
+            <a class="btn" href="https://github.com/Drmuji/ps4themespkg.github.io/releases/download/infiniti/Call.of.Duty.-.Infinite.Warfare.-.Dynamic_1.pkg" download="Call.of.Duty.-.Infinite.Warfare.-.Dynamic_1.pkg">
+              ۱. دانلود تم اصلی
+            </a>
+            <button class="btn secondary" type="button" onclick="copyPkg('https://github.com/Drmuji/ps4themespkg.github.io/releases/download/infiniti/Call.of.Duty.-.Infinite.Warfare.-.Dynamic_1.pkg')">
+              کپی
+            </button>
+          </div>
+          <div class="actions">
+            <a class="btn activator" href="https://github.com/Drmuji/ps4themespkg.github.io/releases/download/infiniti/Call.of.Duty.-.Infinite.Warfare.-.Dynamic_2.pkg" download="Call.of.Duty.-.Infinite.Warfare.-.Dynamic_2.pkg">
+              ۲. دانلود فعال‌ساز
+            </a>
+            <button class="btn secondary" type="button" onclick="copyPkg('https://github.com/Drmuji/ps4themespkg.github.io/releases/download/infiniti/Call.of.Duty.-.Infinite.Warfare.-.Dynamic_2.pkg')">
+              کپی
+            </button>
+          </div>
+        </div>
+      </article>
+
+      <!-- ۲۱. International Women's Day Theme -->
+      <article class="card">
+        <div class="thumb">
+          <img src="International%20womens%20day.jpg" alt="International Women's Day Theme" />
+          <span class="wm">joker muji</span>
+        </div>
+        <div class="body">
+          <div class="title-row">
+            <h3 class="title">International Women's Day Theme</h3>
+            <span class="badge-activator"><span>نیاز به فعال‌ساز</span></span>
+          </div>
+          <p class="file">International.Women.s.Day.Theme-1.pkg + -2.pkg</p>
+          <div class="actions">
+            <a class="btn" href="https://github.com/Drmuji/ps4themespkg.github.io/releases/download/womens/International.Women.s.Day.Theme-1.pkg" download="International.Women.s.Day.Theme-1.pkg">
+              ۱. دانلود تم اصلی
+            </a>
+            <button class="btn secondary" type="button" onclick="copyPkg('https://github.com/Drmuji/ps4themespkg.github.io/releases/download/womens/International.Women.s.Day.Theme-1.pkg')">
+              کپی
+            </button>
+          </div>
+          <div class="actions">
+            <a class="btn activator" href="https://github.com/Drmuji/ps4themespkg.github.io/releases/download/womens/International.Women.s.Day.Theme-2.pkg" download="International.Women.s.Day.Theme-2.pkg">
+              ۲. دانلود فعال‌ساز
+            </a>
+            <button class="btn secondary" type="button" onclick="copyPkg('https://github.com/Drmuji/ps4themespkg.github.io/releases/download/womens/International.Women.s.Day.Theme-2.pkg')">
+              کپی
+            </button>
+          </div>
+        </div>
+      </article>
+
+      <!-- ۲۲. Life is Strange 2 Theme -->
+      <article class="card">
+        <div class="thumb">
+          <img src="life%20is%20strange%202.jpg" alt="Life is Strange 2 Theme" />
+          <span class="wm">joker muji</span>
+        </div>
+        <div class="body">
+          <div class="title-row">
+            <h3 class="title">Life is Strange 2 Theme</h3>
+            <span class="badge-activator"><span>نیاز به فعال‌ساز</span></span>
+          </div>
+          <p class="file">Life.is.Strange.2.Theme-1.pkg + -2.pkg</p>
+          <div class="actions">
+            <a class="btn" href="https://github.com/Drmuji/ps4themespkg.github.io/releases/download/lifestrange/Life.is.Strange.2.Theme-1.pkg" download="Life.is.Strange.2.Theme-1.pkg">
+              ۱. دانلود تم اصلی
+            </a>
+            <button class="btn secondary" type="button" onclick="copyPkg('https://github.com/Drmuji/ps4themespkg.github.io/releases/download/lifestrange/Life.is.Strange.2.Theme-1.pkg')">
+              کپی
+            </button>
+          </div>
+          <div class="actions">
+            <a class="btn activator" href="https://github.com/Drmuji/ps4themespkg.github.io/releases/download/lifestrange/Life.is.Strange.2.Theme-2.pkg" download="Life.is.Strange.2.Theme-2.pkg">
+              ۲. دانلود فعال‌ساز
+            </a>
+            <button class="btn secondary" type="button" onclick="copyPkg('https://github.com/Drmuji/ps4themespkg.github.io/releases/download/lifestrange/Life.is.Strange.2.Theme-2.pkg')">
+              کپی
+            </button>
+          </div>
+        </div>
+      </article>
+
+      <!-- ۲۳. Shiny Hold On Dynamic Theme -->
+      <article class="card">
+        <div class="thumb">
+          <img src="shiny.jpg" alt="Shiny Hold On Dynamic Theme" />
+          <span class="wm">joker muji</span>
+        </div>
+        <div class="body">
+          <div class="title-row">
+            <h3 class="title">Shiny Hold On Dynamic Theme</h3>
+            <span class="badge-activator"><span>نیاز به فعال‌ساز</span></span>
+          </div>
+          <p class="file">Shiny.-.Hold.On.Dynamic.Theme-1.pkg + -2.pkg</p>
+          <div class="actions">
+            <a class="btn" href="https://github.com/Drmuji/ps4themespkg.github.io/releases/download/shiny/Shiny.-.Hold.On.Dynamic.Theme-1.pkg" download="Shiny.-.Hold.On.Dynamic.Theme-1.pkg">
+              ۱. دانلود تم اصلی
+            </a>
+            <button class="btn secondary" type="button" onclick="copyPkg('https://github.com/Drmuji/ps4themespkg.github.io/releases/download/shiny/Shiny.-.Hold.On.Dynamic.Theme-1.pkg')">
+              کپی
+            </button>
+          </div>
+          <div class="actions">
+            <a class="btn activator" href="https://github.com/Drmuji/ps4themespkg.github.io/releases/download/shiny/Shiny.-.Hold.On.Dynamic.Theme-2.pkg" download="Shiny.-.Hold.On.Dynamic.Theme-2.pkg">
+              ۲. دانلود فعال‌ساز
+            </a>
+            <button class="btn secondary" type="button" onclick="copyPkg('https://github.com/Drmuji/ps4themespkg.github.io/releases/download/shiny/Shiny.-.Hold.On.Dynamic.Theme-2.pkg')">
+              کپی
+            </button>
+          </div>
+        </div>
+      </article>
+
+      <!-- ۲۴. Don't Starve Autumn Theme -->
+      <article class="card">
+        <div class="thumb">
+          <img src="dont%20strave.jpg" alt="Don't Starve Autumn Theme" />
+          <span class="wm">joker muji</span>
+        </div>
+        <div class="body">
+          <div class="title-row">
+            <h3 class="title">Don't Starve Autumn Theme</h3>
+            <span class="badge-activator"><span>نیاز به فعال‌ساز</span></span>
+          </div>
+          <p class="file">Don.t.Starve.-.Autumn.Theme-1.pkg + -2.pkg</p>
+          <div class="actions">
+            <a class="btn" href="https://github.com/Drmuji/ps4themespkg.github.io/releases/download/strave/Don.t.Starve.-.Autumn.Theme-1.pkg" download="Don.t.Starve.-.Autumn.Theme-1.pkg">
+              ۱. دانلود تم اصلی
+            </a>
+            <button class="btn secondary" type="button" onclick="copyPkg('https://github.com/Drmuji/ps4themespkg.github.io/releases/download/strave/Don.t.Starve.-.Autumn.Theme-1.pkg')">
+              کپی
+            </button>
+          </div>
+          <div class="actions">
+            <a class="btn activator" href="https://github.com/Drmuji/ps4themespkg.github.io/releases/download/strave/Don.t.Starve.-.Autumn.Theme-2.pkg" download="Don.t.Starve.-.Autumn.Theme-2.pkg">
+              ۲. دانلود فعال‌ساز
+            </a>
+            <button class="btn secondary" type="button" onclick="copyPkg('https://github.com/Drmuji/ps4themespkg.github.io/releases/download/strave/Don.t.Starve.-.Autumn.Theme-2.pkg')">
+              کپی
+            </button>
+          </div>
+        </div>
+      </article>
+
+      <!-- ۲۵. Days of Play 2021 Theme -->
+      <article class="card">
+        <div class="thumb">
+          <img src="days%20of%20play.jpg" alt="Days of Play 2021 Theme" />
+          <span class="wm">joker muji</span>
+        </div>
+        <div class="body">
+          <div class="title-row">
+            <h3 class="title">Days of Play 2021 Theme</h3>
+            <span class="badge-activator"><span>نیاز به فعال‌ساز</span></span>
+          </div>
+          <p class="file">Days.of.Play.2021.Theme-1.pkg + -2.pkg</p>
+          <div class="actions">
+            <a class="btn" href="https://github.com/Drmuji/ps4themespkg.github.io/releases/download/daysofplay/Days.of.Play.2021.Theme-1.pkg" download="Days.of.Play.2021.Theme-1.pkg">
+              ۱. دانلود تم اصلی
+            </a>
+            <button class="btn secondary" type="button" onclick="copyPkg('https://github.com/Drmuji/ps4themespkg.github.io/releases/download/daysofplay/Days.of.Play.2021.Theme-1.pkg')">
+              کپی
+            </button>
+          </div>
+          <div class="actions">
+            <a class="btn activator" href="https://github.com/Drmuji/ps4themespkg.github.io/releases/download/daysofplay/Days.of.Play.2021.Theme-2.pkg" download="Days.of.Play.2021.Theme-2.pkg">
+              ۲. دانلود فعال‌ساز
+            </a>
+            <button class="btn secondary" type="button" onclick="copyPkg('https://github.com/Drmuji/ps4themespkg.github.io/releases/download/daysofplay/Days.of.Play.2021.Theme-2.pkg')">
+              کپی
+            </button>
+          </div>
+        </div>
+      </article>
+
+      <!-- ۲۶. Sekiro: Shadows Die Twice Holiday Dynamic Theme -->
+      <article class="card">
+        <div class="thumb">
+          <img src="sekiro.jpg" alt="Sekiro: Shadows Die Twice Holiday Dynamic Theme" />
+          <span class="wm">joker muji</span>
+        </div>
+        <div class="body">
+          <div class="title-row">
+            <h3 class="title">Sekiro: Shadows Die Twice Holiday Dynamic Theme</h3>
+            <span class="badge-activator"><span>نیاز به فعال‌ساز</span></span>
+          </div>
+          <p class="file">Sekiro.-.Shadows.Die.Twice.-.Holiday.Dynamic.Theme-1.pkg + -2.pkg</p>
+          <div class="actions">
+            <a class="btn" href="https://github.com/Drmuji/ps4themespkg.github.io/releases/download/sekiro/Sekiro.-.Shadows.Die.Twice.-.Holiday.Dynamic.Theme-1.pkg" download="Sekiro.-.Shadows.Die.Twice.-.Holiday.Dynamic.Theme-1.pkg">
+              ۱. دانلود تم اصلی
+            </a>
+            <button class="btn secondary" type="button" onclick="copyPkg('https://github.com/Drmuji/ps4themespkg.github.io/releases/download/sekiro/Sekiro.-.Shadows.Die.Twice.-.Holiday.Dynamic.Theme-1.pkg')">
+              کپی
+            </button>
+          </div>
+          <div class="actions">
+            <a class="btn activator" href="https://github.com/Drmuji/ps4themespkg.github.io/releases/download/sekiro/Sekiro.-.Shadows.Die.Twice.-.Holiday.Dynamic.Theme-2.pkg" download="Sekiro.-.Shadows.Die.Twice.-.Holiday.Dynamic.Theme-2.pkg">
+              ۲. دانلود فعال‌ساز
+            </a>
+            <button class="btn secondary" type="button" onclick="copyPkg('https://github.com/Drmuji/ps4themespkg.github.io/releases/download/sekiro/Sekiro.-.Shadows.Die.Twice.-.Holiday.Dynamic.Theme-2.pkg')">
+              کپی
+            </button>
+          </div>
+        </div>
+      </article>
+
+      <!-- ۲۷. Pride Theme 2021 -->
+      <article class="card">
+        <div class="thumb">
+          <img src="pride.jpg" alt="Pride Theme 2021" />
+          <span class="wm">joker muji</span>
+        </div>
+        <div class="body">
+          <div class="title-row">
+            <h3 class="title">Pride Theme 2021</h3>
+            <span class="badge-activator"><span>نیاز به فعال‌ساز</span></span>
+          </div>
+          <p class="file">Pride.Theme.2021-1.pkg + -2.pkg</p>
+          <div class="actions">
+            <a class="btn" href="https://github.com/Drmuji/ps4themespkg.github.io/releases/download/pride/Pride.Theme.2021-1.pkg" download="Pride.Theme.2021-1.pkg">
+              ۱. دانلود تم اصلی
+            </a>
+            <button class="btn secondary" type="button" onclick="copyPkg('https://github.com/Drmuji/ps4themespkg.github.io/releases/download/pride/Pride.Theme.2021-1.pkg')">
+              کپی
+            </button>
+          </div>
+          <div class="actions">
+            <a class="btn activator" href="https://github.com/Drmuji/ps4themespkg.github.io/releases/download/pride/Pride.Theme.2021-2.pkg" download="Pride.Theme.2021-2.pkg">
+              ۲. دانلود فعال‌ساز
+            </a>
+            <button class="btn secondary" type="button" onclick="copyPkg('https://github.com/Drmuji/ps4themespkg.github.io/releases/download/pride/Pride.Theme.2021-2.pkg')">
+              کپی
+            </button>
+          </div>
+        </div>
+      </article>
+
+      <!-- ۲۸. Mayan Temple Dynamic Theme -->
+      <article class="card">
+        <div class="thumb">
+          <img src="mayan temple.jpg" alt="Mayan Temple Dynamic Theme" />
+          <span class="wm">joker muji</span>
+        </div>
+        <div class="body">
+          <div class="title-row">
+            <h3 class="title">Mayan Temple Dynamic Theme</h3>
+            <span class="badge-activator"><span>نیاز به فعال‌ساز</span></span>
+          </div>
+          <p class="file">Mayan.Temple.Dynamic.Theme-1.pkg + -2.pkg</p>
+          <div class="actions">
+            <a class="btn" href="https://github.com/Drmuji/ps4themespkg.github.io/releases/download/mayan/Mayan.Temple.Dynamic.Theme-1.pkg" download="Mayan.Temple.Dynamic.Theme-1.pkg">
+              ۱. دانلود تم اصلی
+            </a>
+            <button class="btn secondary" type="button" onclick="copyPkg('https://github.com/Drmuji/ps4themespkg.github.io/releases/download/mayan/Mayan.Temple.Dynamic.Theme-1.pkg')">
+              کپی
+            </button>
+          </div>
+          <div class="actions">
+            <a class="btn activator" href="https://github.com/Drmuji/ps4themespkg.github.io/releases/download/mayan/Mayan.Temple.Dynamic.Theme-2.pkg" download="Mayan.Temple.Dynamic.Theme-2.pkg">
+              ۲. دانلود فعال‌ساز
+            </a>
+            <button class="btn secondary" type="button" onclick="copyPkg('https://github.com/Drmuji/ps4themespkg.github.io/releases/download/mayan/Mayan.Temple.Dynamic.Theme-2.pkg')">
+              کپی
+            </button>
+          </div>
+        </div>
+      </article>
+    </div>
   </div>
 
-  <header>
-    <div>
-      <h1>فروشگاه تم‌های PS4 — JokerMuji</h1>
-      <div class="stats" id="statsText">تعداد تم‌ها: ۲۸</div>
-    </div>
-  </header>
-
-  <section class="controls">
-    <input id="searchInput" class="search-input" type="search" placeholder="جستجو بر اساس نام تم یا تگ..." />
-    <div class="bgm-bar">
-      <span>BGM:</span>
-      <button class="btn secondary" id="bgmToggle" type="button">پخش</button>
-      <audio id="bgmPlayer" loop preload="none">
-        <source src="bgm.mp3" type="audio/mpeg" />
-      </audio>
-    </div>
-  </section>
-
-  <main class="grid" id="themesGrid"></main>
+  <div id="toast" class="toast">لینک PKG کپی شد</div>
 
   <script>
-    const REPO_BASE = "https://github.com/Drmuji/ps4themespkg.github.io/releases/download";
+    let bgmMutedByUser = false;
 
-    // ۲۰ تم موجود قبلی + ۸ تم جدید (مجموعاً ۲۸ تم)
-    const THEMES = [
-      // ۱ تا ۵: تک‌فایله‌های قبلی
-      { id: 1, title: "Mortal Kombat 1 Dynamic Theme", tag: "mk1", pkg1: "Mortal.Kombat.1.Theme.pkg", pkg2: null, cover: "covers/mk1.jpg" },
-      { id: 2, title: "Dynamic Gogeta Blue Theme", tag: "gogeta", pkg1: "Dynamic.Gogeta.Blue.Theme.pkg", pkg2: null, cover: "covers/gogeta.jpg" },
-      { id: 3, title: "Dynamic God of War Ragnarok Theme", tag: "gowr", pkg1: "God.of.War.Ragnarok.Theme.pkg", pkg2: null, cover: "covers/gowr.jpg" },
-      { id: 4, title: "Grand Theft Auto VI Theme", tag: "gta6", pkg1: "GTA.VI.Theme.pkg", pkg2: null, cover: "covers/gta6.jpg" },
-      { id: 5, title: "Red Dead Redemption II Theme", tag: "rdr2", pkg1: "RDR2.Theme.pkg", pkg2: null, cover: "covers/rdr2.jpg" },
-
-      // ۶ تا ۲۰: ۱۵ تم فعال‌سازدار قبلی
-      { id: 6, title: "4ThePlayers Theme", tag: "4theplayers", pkg1: "4ThePlayers.Theme-1.pkg", pkg2: "4ThePlayers.Theme-2.pkg", cover: "covers/4theplayers.jpg" },
-      { id: 7, title: "Bloodborne Dynamic Theme", tag: "bloodborne", pkg1: "Bloodborne.Theme-1.pkg", pkg2: "Bloodborne.Theme-2.pkg", cover: "covers/bloodborne.jpg" },
-      { id: 8, title: "Cyberpunk 2077 Theme", tag: "cyberpunk", pkg1: "Cyberpunk.2077.Theme-1.pkg", pkg2: "Cyberpunk.2077.Theme-2.pkg", cover: "covers/cyberpunk.jpg" },
-      { id: 9, title: "Death Stranding Theme", tag: "deathstranding", pkg1: "Death.Stranding.Theme-1.pkg", pkg2: "Death.Stranding.Theme-2.pkg", cover: "covers/deathstranding.jpg" },
-      { id: 10, title: "Demon's Souls Theme", tag: "demonssouls", pkg1: "Demons.Souls.Theme-1.pkg", pkg2: "Demons.Souls.Theme-2.pkg", cover: "covers/demonssouls.jpg" },
-      { id: 11, title: "Detroit Become Human Theme", tag: "detroit", pkg1: "Detroit.Theme-1.pkg", pkg2: "Detroit.Theme-2.pkg", cover: "covers/detroit.jpg" },
-      { id: 12, title: "Ghost of Tsushima Theme", tag: "got", pkg1: "Ghost.of.Tsushima.Theme-1.pkg", pkg2: "Ghost.of.Tsushima.Theme-2.pkg", cover: "covers/got.jpg" },
-      { id: 13, title: "Horizon Forbidden West Theme", tag: "hfw", pkg1: "Horizon.Forbidden.West.Theme-1.pkg", pkg2: "Horizon.Forbidden.West.Theme-2.pkg", cover: "covers/hfw.jpg" },
-      { id: 14, title: "Resident Evil Village Theme", tag: "revillage", pkg1: "RE.Village.Theme-1.pkg", pkg2: "RE.Village.Theme-2.pkg", cover: "covers/revillage.jpg" },
-      { id: 15, title: "Spider-Man Miles Morales Theme", tag: "milesmorales", pkg1: "Miles.Morales.Theme-1.pkg", pkg2: "Miles.Morales.Theme-2.pkg", cover: "covers/milesmorales.jpg" },
-      { id: 16, title: "The Last of Us Part II Theme", tag: "tlou2", pkg1: "TLOU2.Theme-1.pkg", pkg2: "TLOU2.Theme-2.pkg", cover: "covers/tlou2.jpg" },
-      { id: 17, title: "Uncharted 4 Theme", tag: "uncharted4", pkg1: "Uncharted.4.Theme-1.pkg", pkg2: "Uncharted.4.Theme-2.pkg", cover: "covers/uncharted4.jpg" },
-      { id: 18, title: "Persona 5 Royal Theme", tag: "p5r", pkg1: "Persona.5.Royal.Theme-1.pkg", pkg2: "Persona.5.Royal.Theme-2.pkg", cover: "covers/p5r.jpg" },
-      { id: 19, title: "Final Fantasy VII Remake Theme", tag: "ff7r", pkg1: "FF7.Remake.Theme-1.pkg", pkg2: "FF7.Remake.Theme-2.pkg", cover: "covers/ff7r.jpg" },
-      { id: 20, title: "Call of Duty Infinite Warfare Dynamic Theme", tag: "codiw", pkg1: "COD.IW.Theme-1.pkg", pkg2: "COD.IW.Theme-2.pkg", cover: "covers/codiw.jpg" },
-
-      // ۲۱ تا ۲۸: ۸ تم جدید اضافه شده در این جلسه
-      {
-        id: 21,
-        title: "International Women's Day Theme",
-        tag: "womens",
-        pkg1: "International.Women.s.Day.Theme-1.pkg",
-        pkg2: "International.Women.s.Day.Theme-2.pkg",
-        cover: "International womens day.jpg"
-      },
-      {
-        id: 22,
-        title: "Life is Strange 2 Theme",
-        tag: "lifestrange",
-        pkg1: "Life.is.Strange.2.Theme-1.pkg",
-        pkg2: "Life.is.Strange.2.Theme-2.pkg",
-        cover: "life is strange 2.jpg"
-      },
-      {
-        id: 23,
-        title: "Shiny Hold On Dynamic Theme",
-        tag: "shiny",
-        pkg1: "Shiny.-.Hold.On.Dynamic.Theme-1.pkg",
-        pkg2: "Shiny.-.Hold.On.Dynamic.Theme-2.pkg",
-        cover: "shiny.jpg"
-      },
-      {
-        id: 24,
-        title: "Don't Starve Autumn Theme",
-        tag: "strave",
-        pkg1: "Don.t.Starve.-.Autumn.Theme-1.pkg",
-        pkg2: "Don.t.Starve.-.Autumn.Theme-2.pkg",
-        cover: "dont strave.jpg"
-      },
-      {
-        id: 25,
-        title: "Days of Play 2021 Theme",
-        tag: "daysofplay",
-        pkg1: "Days.of.Play.2021.Theme-1.pkg",
-        pkg2: "Days.of.Play.2021.Theme-2.pkg",
-        cover: "days of play.jpg"
-      },
-      {
-        id: 26,
-        title: "Sekiro: Shadows Die Twice Holiday Dynamic Theme",
-        tag: "sekiro",
-        pkg1: "Sekiro.-.Shadows.Die.Twice.-.Holiday.Dynamic.Theme-1.pkg",
-        pkg2: "Sekiro.-.Shadows.Die.Twice.-.Holiday.Dynamic.Theme-2.pkg",
-        cover: "sekiro.jpg"
-      },
-      {
-        id: 27,
-        title: "Pride Theme 2021",
-        tag: "pride",
-        pkg1: "Pride.Theme.2021-1.pkg",
-        pkg2: "Pride.Theme.2021-2.pkg",
-        cover: "pride.jpg"
-      },
-      {
-        id: 28,
-        title: "Mayan Temple Dynamic Theme",
-        tag: "mayan",
-        pkg1: "Mayan.Temple.Dynamic.Theme-1.pkg",
-        pkg2: "Mayan.Temple.Dynamic.Theme-2.pkg",
-        cover: "mayan temple.jpg"
-      }
-    ];
-
-    const grid = document.getElementById("themesGrid");
-    const searchInput = document.getElementById("searchInput");
-    const statsText = document.getElementById("statsText");
-
-    function releaseUrl(tag, filename) {
-      return `${REPO_BASE}/${encodeURIComponent(tag)}/${encodeURIComponent(filename)}`;
+    function syncBgmUi(playing) {
+      const btn = document.getElementById("bgmBtn");
+      if (!btn) return;
+      btn.textContent = playing ? "■ قطع موزیک" : "♫ موزیک";
+      btn.classList.toggle("playing", playing);
     }
 
-    function renderThemes(items) {
-      grid.innerHTML = "";
-      items.forEach((t) => {
-        const card = document.createElement("article");
-        card.className = "card";
-
-        const hasActivator = Boolean(t.pkg2);
-        const actionsClass = hasActivator ? "actions two-col" : "actions";
-
-        card.innerHTML = `
-          <div class="cover-wrap">
-            <img src="${encodeURI(t.cover)}" alt="${t.title}" loading="lazy" />
-            <span class="badge">#${t.id} · ${t.tag}</span>
-          </div>
-          <div class="card-body">
-            <h2 class="title">${t.title}</h2>
-            <div class="meta">${t.pkg1}${hasActivator ? " + " + t.pkg2 : " (Single PKG)"}</div>
-            <div class="${actionsClass}">
-              <a class="btn" href="${releaseUrl(t.tag, t.pkg1)}" download>دانلود PKG</a>
-              ${hasActivator ? `<a class="btn secondary" href="${releaseUrl(t.tag, t.pkg2)}" download>فعال‌ساز</a>` : ""}
-            </div>
-          </div>
-        `;
-        grid.appendChild(card);
+    function startBgm(fromUserToggle = false) {
+      const audio = document.getElementById("bgmAudio");
+      if (!audio) return;
+      if (fromUserToggle) bgmMutedByUser = false;
+      audio.volume = 0.35;
+      audio.play().then(() => {
+        syncBgmUi(true);
+      }).catch(() => {
+        syncBgmUi(false);
       });
-      statsText.textContent = `نمایش ${items.length} از ${THEMES.length} تم`;
     }
 
-    searchInput.addEventListener("input", (e) => {
-      const q = e.target.value.trim().toLowerCase();
-      if (!q) return renderThemes(THEMES);
-      const filtered = THEMES.filter(
-        (t) => t.title.toLowerCase().includes(q) || t.tag.toLowerCase().includes(q)
-      );
-      renderThemes(filtered);
-    });
-
-    const bgmPlayer = document.getElementById("bgmPlayer");
-    const bgmToggle = document.getElementById("bgmToggle");
-    bgmToggle.addEventListener("click", async () => {
-      if (bgmPlayer.paused) {
-        try {
-          await bgmPlayer.play();
-          bgmToggle.textContent = "توقف";
-        } catch {
-          bgmToggle.textContent = "خطای فایل";
-        }
+    function toggleBgm() {
+      const audio = document.getElementById("bgmAudio");
+      if (!audio) return;
+      if (!audio.paused) {
+        audio.pause();
+        bgmMutedByUser = true;
+        syncBgmUi(false);
       } else {
-        bgmPlayer.pause();
-        bgmToggle.textContent = "پخش";
+        startBgm(true);
       }
+    }
+
+    window.addEventListener("DOMContentLoaded", () => {
+      const audio = document.getElementById("bgmAudio");
+      if (audio) {
+        audio.addEventListener("play", () => syncBgmUi(true));
+        audio.addEventListener("pause", () => syncBgmUi(false));
+      }
+      startBgm(false);
     });
 
-    renderThemes(THEMES);
+    function unlockBgmOnFirstGesture() {
+      const audio = document.getElementById("bgmAudio");
+      if (!audio || bgmMutedByUser || !audio.paused) return;
+      startBgm(false);
+    }
+
+    document.addEventListener("pointerdown", unlockBgmOnFirstGesture, { passive: true });
+    document.addEventListener("keydown", unlockBgmOnFirstGesture, { passive: true });
+
+    function copyPkg(url) {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(url).catch(fallbackCopy);
+      } else {
+        fallbackCopy();
+      }
+      function fallbackCopy() {
+        const ta = document.createElement("textarea");
+        ta.value = url;
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand("copy");
+        document.body.removeChild(ta);
+      }
+      const toast = document.getElementById("toast");
+      toast.style.display = "block";
+      clearTimeout(window.__t);
+      window.__t = setTimeout(() => { toast.style.display = "none"; }, 2200);
+    }
   </script>
 </body>
 </html>
