@@ -48,26 +48,39 @@
       font-size: 13.5px;
       font-weight: 800;
       color: #f3f5ff;
-      background: rgba(6, 12, 26, 0.9);
-      border: 1px solid rgba(42, 171, 238, 0.75);
-      box-shadow: 0 0 14px rgba(42, 171, 238, 0.35);
+      background: rgba(6, 12, 26, 0.92);
+      border: 1px solid rgba(56, 189, 248, 0.82);
+      box-shadow:
+        0 0 14px rgba(56, 189, 248, 0.4),
+        0 0 24px rgba(232, 121, 249, 0.24);
       white-space: nowrap;
       transition: transform 0.15s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+      animation: tgBorderNeon 6s linear infinite;
     }
     .tg-banner:hover {
       transform: translateY(-1px);
-      border-color: rgba(56, 189, 248, 1);
-      box-shadow: 0 0 18px rgba(42, 171, 238, 0.65);
+      box-shadow:
+        0 0 18px rgba(56, 189, 248, 0.72),
+        0 0 28px rgba(244, 114, 182, 0.35);
     }
     .tg-banner .tg-id {
       direction: ltr;
       unicode-bidi: isolate;
-      color: #38bdf8;
+      background: linear-gradient(90deg, #38bdf8, #e879f9, #34d399, #facc15, #38bdf8);
+      background-size: 220% 100%;
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      animation: neonShift 5.5s linear infinite;
     }
     .tg-icon {
       width: 20px;
       height: 20px;
       flex-shrink: 0;
+    }
+    @keyframes tgBorderNeon {
+      0%, 100% { border-color: rgba(56, 189, 248, 0.85); }
+      33% { border-color: rgba(232, 121, 249, 0.88); }
+      66% { border-color: rgba(52, 211, 153, 0.88); }
     }
     .header-actions {
       display: flex;
@@ -310,7 +323,7 @@
           <circle cx="12" cy="12" r="12" fill="#2AABEE"/>
           <path d="M5.49 11.83l11.63-4.48c.54-.2 1.01.13.84.95l-1.98 9.33c-.15.67-.54.83-1.09.52l-3.02-2.23-1.46 1.4c-.16.16-.3.3-.61.3l.22-3.08 5.6-5.06c.24-.22-.05-.34-.38-.12l-6.92 4.36-2.98-.93c-.65-.2-.66-.65.14-.96z" fill="#fff"/>
         </svg>
-        <span>همه چیز اینجاست</span>
+        <span class="neon-rainbow">همه چیز اینجاست</span>
         <span class="tg-id">@arshive_bartar</span>
       </a>
 
