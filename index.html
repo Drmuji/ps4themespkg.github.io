@@ -12,7 +12,7 @@
     body {
       margin: 0;
       min-height: 100vh;
-      padding: 22px;
+      padding: 22px 22px 72px;
       color: #f3f5ff;
       font-family: system-ui, -apple-system, sans-serif;
       background:
@@ -38,6 +38,12 @@
       border: 1px solid rgba(56, 189, 248, 0.48);
       backdrop-filter: blur(10px);
     }
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
     .brand {
       margin: 0;
       font-size: 19px;
@@ -62,6 +68,22 @@
         0 0 14px rgba(56, 189, 248, 0.35),
         0 0 26px rgba(244, 114, 182, 0.22),
         0 6px 18px rgba(0, 0, 0, 0.4);
+    }
+    .bgm-btn {
+      padding: 10px 16px;
+      border-radius: 999px;
+      border: 1px solid rgba(56, 189, 248, 0.72);
+      background: rgba(6, 12, 26, 0.92);
+      color: #f3f5ff;
+      font-size: 12.5px;
+      font-weight: 800;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+    .bgm-btn.playing {
+      border-color: rgba(74, 222, 128, 0.9);
+      box-shadow: 0 0 14px rgba(34, 197, 94, 0.45);
     }
     .neon-rainbow {
       background: linear-gradient(90deg, #38bdf8, #818cf8, #e879f9, #f472b6, #facc15, #34d399, #38bdf8);
@@ -209,8 +231,9 @@
     }
     .toast {
       position: fixed;
-      left: 18px;
+      left: 50%;
       bottom: 18px;
+      transform: translateX(-50%);
       padding: 10px 16px;
       border-radius: 10px;
       background: #0284c7;
@@ -218,13 +241,17 @@
       font-size: 13px;
       font-weight: 600;
       display: none;
+      z-index: 50;
     }
     @media (max-width: 720px) {
       .grid {
         grid-template-columns: 1fr;
       }
-      .notice-badge {
+      .header-actions {
         width: 100%;
+      }
+      .notice-badge {
+        flex: 1;
         text-align: center;
       }
     }
@@ -237,10 +264,15 @@
         <h1 class="brand"><span class="neon-rainbow">joker muji — PS4 Themes Store</span></h1>
         <p class="sub"><span class="neon-sub">دانلود با گوشی یا PC و نصب از طریق فلش یا GoldHEN</span></p>
       </div>
-      <div class="notice-badge">
-        <span class="neon-rainbow">تم‌هایی که فعالساز دارند اول فایل اصلی نصب شود سپس فعالساز را نصب کنید</span>
+      <div class="header-actions">
+        <div class="notice-badge">
+          <span class="neon-rainbow">تم‌هایی که فعالساز دارند اول فایل اصلی نصب شود سپس فعالساز را نصب کنید</span>
+        </div>
+        <button id="bgmBtn" class="bgm-btn" type="button" onclick="toggleBgm()">♫ موزیک</button>
       </div>
     </header>
+
+    <audio id="bgmAudio" src="theme-music.mp3" loop preload="none"></audio>
 
     <div class="grid">
       <article class="card">
@@ -587,12 +619,58 @@
           </div>
         </div>
       </article>
+
+      <article class="card">
+        <div class="thumb">
+          <img src="blackops3.jpg" alt="Call of Duty Black Ops 3 DLC 2 Eclipse Theme" />
+          <span class="wm">joker muji</span>
+        </div>
+        <div class="body">
+          <div class="title-row">
+            <h3 class="title">Call of Duty Black Ops 3 DLC 2 Eclipse Theme</h3>
+            <span class="badge-activator"><span>نیاز به فعال‌ساز</span></span>
+          </div>
+          <p class="file">Call.of.Duty.-.Black.Ops.3.-.DLC.2.-.Eclipse_1.pkg + _2.pkg</p>
+          <div class="actions">
+            <a class="btn" href="https://github.com/Drmuji/ps4themespkg.github.io/releases/download/blackops3/Call.of.Duty.-.Black.Ops.3.-.DLC.2.-.Eclipse_1.pkg" download="Call.of.Duty.-.Black.Ops.3.-.DLC.2.-.Eclipse_1.pkg">
+              ۱. دانلود تم اصلی
+            </a>
+            <button class="btn secondary" type="button" onclick="copyPkg('https://github.com/Drmuji/ps4themespkg.github.io/releases/download/blackops3/Call.of.Duty.-.Black.Ops.3.-.DLC.2.-.Eclipse_1.pkg')">
+              کپی
+            </button>
+          </div>
+          <div class="actions">
+            <a class="btn activator" href="https://github.com/Drmuji/ps4themespkg.github.io/releases/download/blackops3/Call.of.Duty.-.Black.Ops.3.-.DLC.2.-.Eclipse_2.pkg" download="Call.of.Duty.-.Black.Ops.3.-.DLC.2.-.Eclipse_2.pkg">
+              ۲. دانلود فعال‌ساز
+            </a>
+            <button class="btn secondary" type="button" onclick="copyPkg('https://github.com/Drmuji/ps4themespkg.github.io/releases/download/blackops3/Call.of.Duty.-.Black.Ops.3.-.DLC.2.-.Eclipse_2.pkg')">
+              کپی
+            </button>
+          </div>
+        </div>
+      </article>
     </div>
   </div>
 
   <div id="toast" class="toast">لینک PKG کپی شد</div>
 
   <script>
+    function toggleBgm() {
+      const audio = document.getElementById("bgmAudio");
+      const btn = document.getElementById("bgmBtn");
+      audio.volume = 0.35;
+      if (audio.paused) {
+        audio.play().then(() => {
+          btn.textContent = "■ قطع موزیک";
+          btn.classList.add("playing");
+        }).catch(() => {});
+      } else {
+        audio.pause();
+        btn.textContent = "♫ موزیک";
+        btn.classList.remove("playing");
+      }
+    }
+
     function copyPkg(url) {
       if (navigator.clipboard && navigator.clipboard.writeText) {
         navigator.clipboard.writeText(url).catch(fallbackCopy);
