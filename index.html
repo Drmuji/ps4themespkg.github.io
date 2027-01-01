@@ -38,6 +38,37 @@
       border: 1px solid rgba(56, 189, 248, 0.48);
       backdrop-filter: blur(10px);
     }
+    .tg-banner {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 9px 16px;
+      border-radius: 999px;
+      text-decoration: none;
+      font-size: 13.5px;
+      font-weight: 800;
+      color: #f3f5ff;
+      background: rgba(6, 12, 26, 0.9);
+      border: 1px solid rgba(42, 171, 238, 0.75);
+      box-shadow: 0 0 14px rgba(42, 171, 238, 0.35);
+      white-space: nowrap;
+      transition: transform 0.15s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+    }
+    .tg-banner:hover {
+      transform: translateY(-1px);
+      border-color: rgba(56, 189, 248, 1);
+      box-shadow: 0 0 18px rgba(42, 171, 238, 0.65);
+    }
+    .tg-banner .tg-id {
+      direction: ltr;
+      unicode-bidi: isolate;
+      color: #38bdf8;
+    }
+    .tg-icon {
+      width: 20px;
+      height: 20px;
+      flex-shrink: 0;
+    }
     .header-actions {
       display: flex;
       align-items: center;
@@ -243,6 +274,15 @@
       display: none;
       z-index: 50;
     }
+    @media (max-width: 960px) {
+      .header {
+        justify-content: center;
+        text-align: center;
+      }
+      .brand {
+        text-align: center;
+      }
+    }
     @media (max-width: 720px) {
       .grid {
         grid-template-columns: 1fr;
@@ -264,6 +304,16 @@
         <h1 class="brand"><span class="neon-rainbow">joker muji — PS4 Themes Store</span></h1>
         <p class="sub"><span class="neon-sub">دانلود با گوشی یا PC و نصب از طریق فلش یا GoldHEN</span></p>
       </div>
+
+      <a class="tg-banner" href="https://t.me/arshive_bartar" target="_blank" rel="noopener noreferrer">
+        <svg class="tg-icon" viewBox="0 0 24 24" aria-hidden="true">
+          <circle cx="12" cy="12" r="12" fill="#2AABEE"/>
+          <path d="M5.49 11.83l11.63-4.48c.54-.2 1.01.13.84.95l-1.98 9.33c-.15.67-.54.83-1.09.52l-3.02-2.23-1.46 1.4c-.16.16-.3.3-.61.3l.22-3.08 5.6-5.06c.24-.22-.05-.34-.38-.12l-6.92 4.36-2.98-.93c-.65-.2-.66-.65.14-.96z" fill="#fff"/>
+        </svg>
+        <span>همه چیز اینجاست</span>
+        <span class="tg-id">@arshive_bartar</span>
+      </a>
+
       <div class="header-actions">
         <div class="notice-badge">
           <span class="neon-rainbow">تم‌هایی که فعالساز دارند اول فایل اصلی نصب شود سپس فعالساز را نصب کنید</span>
@@ -674,6 +724,36 @@
               ۲. دانلود فعال‌ساز
             </a>
             <button class="btn secondary" type="button" onclick="copyPkg('https://github.com/Drmuji/ps4themespkg.github.io/releases/download/blackops/Call.of.Duty.-.Black.Ops.3.-.DLC.3.-.Stalingrad_2.pkg')">
+              کپی
+            </button>
+          </div>
+        </div>
+      </article>
+
+      <article class="card">
+        <div class="thumb">
+          <img src="skyjacked.jpg" alt="Call of Duty Black Ops 3 Skyjacked Theme" />
+          <span class="wm">joker muji</span>
+        </div>
+        <div class="body">
+          <div class="title-row">
+            <h3 class="title">Call of Duty Black Ops 3 Skyjacked Theme</h3>
+            <span class="badge-activator"><span>نیاز به فعال‌ساز</span></span>
+          </div>
+          <p class="file">Call.of.Duty.-.Black.Ops.3.-.Skyjacked_1.pkg + _2.pkg</p>
+          <div class="actions">
+            <a class="btn" href="https://github.com/Drmuji/ps4themespkg.github.io/releases/download/skyjacked/Call.of.Duty.-.Black.Ops.3.-.Skyjacked_1.pkg" download="Call.of.Duty.-.Black.Ops.3.-.Skyjacked_1.pkg">
+              ۱. دانلود تم اصلی
+            </a>
+            <button class="btn secondary" type="button" onclick="copyPkg('https://github.com/Drmuji/ps4themespkg.github.io/releases/download/skyjacked/Call.of.Duty.-.Black.Ops.3.-.Skyjacked_1.pkg')">
+              کپی
+            </button>
+          </div>
+          <div class="actions">
+            <a class="btn activator" href="https://github.com/Drmuji/ps4themespkg.github.io/releases/download/skyjacked/Call.of.Duty.-.Black.Ops.3.-.Skyjacked_2.pkg" download="Call.of.Duty.-.Black.Ops.3.-.Skyjacked_2.pkg">
+              ۲. دانلود فعال‌ساز
+            </a>
+            <button class="btn secondary" type="button" onclick="copyPkg('https://github.com/Drmuji/ps4themespkg.github.io/releases/download/skyjacked/Call.of.Duty.-.Black.Ops.3.-.Skyjacked_2.pkg')">
               کپی
             </button>
           </div>
