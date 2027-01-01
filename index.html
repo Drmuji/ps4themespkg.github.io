@@ -272,7 +272,7 @@
       </div>
     </header>
 
-    <audio id="bgmAudio" src="theme-music.mp3" loop preload="none"></audio>
+    <audio id="bgmAudio" src="theme-music.mp3" loop preload="metadata"></audio>
 
     <div class="grid">
       <article class="card">
@@ -655,21 +655,56 @@
   <div id="toast" class="toast">لینک PKG کپی شد</div>
 
   <script>
+    let bgmMutedByUser = false;
+
+    function syncBgmUi(playing) {
+      const btn = document.getElementById("bgmBtn");
+      if (!btn) return;
+      btn.textContent = playing ? "■ قطع موزیک" : "♫ موزیک";
+      btn.classList.toggle("playing", playing);
+    }
+
+    function startBgm(fromUserToggle = false) {
+      const audio = document.getElementById("bgmAudio");
+      if (!audio) return;
+      if (fromUserToggle) bgmMutedByUser = false;
+      audio.volume = 0.35;
+      audio.play().then(() => {
+        syncBgmUi(true);
+      }).catch(() => {
+        syncBgmUi(false);
+      });
+    }
+
     function toggleBgm() {
       const audio = document.getElementById("bgmAudio");
-      const btn = document.getElementById("bgmBtn");
-      audio.volume = 0.35;
-      if (audio.paused) {
-        audio.play().then(() => {
-          btn.textContent = "■ قطع موزیک";
-          btn.classList.add("playing");
-        }).catch(() => {});
-      } else {
+      if (!audio) return;
+      if (!audio.paused) {
         audio.pause();
-        btn.textContent = "♫ موزیک";
-        btn.classList.remove("playing");
+        bgmMutedByUser = true;
+        syncBgmUi(false);
+      } else {
+        startBgm(true);
       }
     }
+
+    window.addEventListener("DOMContentLoaded", () => {
+      const audio = document.getElementById("bgmAudio");
+      if (audio) {
+        audio.addEventListener("play", () => syncBgmUi(true));
+        audio.addEventListener("pause", () => syncBgmUi(false));
+      }
+      startBgm(false);
+    });
+
+    function unlockBgmOnFirstGesture() {
+      const audio = document.getElementById("bgmAudio");
+      if (!audio || bgmMutedByUser || !audio.paused) return;
+      startBgm(false);
+    }
+
+    document.addEventListener("pointerdown", unlockBgmOnFirstGesture, { passive: true });
+    document.addEventListener("keydown", unlockBgmOnFirstGesture, { passive: true });
 
     function copyPkg(url) {
       if (navigator.clipboard && navigator.clipboard.writeText) {
